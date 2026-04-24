@@ -1,26 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Montserrat, Open_Sans } from "next/font/google";
-import "~/app/globals.css";
-import { Header } from "~/components/Header";
-import { Footer } from "~/components/Footer";
-import { JsonLd } from "~/components/JsonLd";
+import "./globals.css";
+import { SyncHtmlLang } from "~/components/SyncHtmlLang";
 import {
   BASE_URL,
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
   SITE_NAME,
+  SITE_LOGO_PATH,
   KEYWORDS,
 } from "~/lib/seo";
 
 const montserrat = Montserrat({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-heading",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const openSans = Open_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-body",
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -61,6 +61,10 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
   },
   alternates: { canonical: BASE_URL },
+  icons: {
+    icon: [{ url: SITE_LOGO_PATH, type: "image/png" }],
+    apple: [{ url: SITE_LOGO_PATH, sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
@@ -70,12 +74,27 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className={`${montserrat.variable} ${openSans.variable}`}>
-      <body className="min-h-screen font-sans antialiased">
-        <JsonLd />
-        <Header />
-        <main className="min-h-[60vh]">{children}</main>
-        <Footer />
+    <html lang="pl" className={`${montserrat.variable} ${openSans.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
+        <Script id="consent-mode-default" strategy="beforeInteractive">
+          {`
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('consent', 'default', {
+  'analytics_storage': 'denied',
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'functionality_storage': 'granted',
+  'personalization_storage': 'denied',
+  'security_storage': 'granted',
+  'wait_for_update': 500
+});
+          `}
+        </Script>
+        <SyncHtmlLang />
+        {children}
       </body>
     </html>
   );

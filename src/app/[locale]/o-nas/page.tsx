@@ -1,22 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Target, Users2, Zap } from "lucide-react";
-import { canonical } from "~/lib/seo";
+import { SITE_NAME } from "~/lib/seo";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
-import { ABOUT_INTRO, GEO_STATS } from "~/data/content";
+import { ABOUT_INTRO, STACK_TAGLINE } from "~/data/content";
+import type { AppLocale } from "~/i18n/config";
+import { OG_LOCALE } from "~/i18n/config";
+import { withLocale } from "~/lib/locale-path";
+import { canonicalLocale, languageAlternates } from "~/lib/seo-locale";
+import { getUiMessages } from "~/messages/ui";
 
-export const metadata: Metadata = {
-  title: "O nas",
-  description: "Kim jesteśmy, jak pracujemy i czym różni się BWD IT od agencji szablonowych.",
-  alternates: { canonical: canonical("/o-nas") },
-  openGraph: {
-    url: canonical("/o-nas"),
-    title: "O nas | BWD IT",
-    description: "Zespół BWD IT — strony i aplikacje webowe z myślą o utrzymaniu.",
-  },
-};
+type PageProps = { params: { locale: string } };
 
-export default function ONasPage() {
+const PATH = "/o-nas";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = params.locale as AppLocale;
+  return {
+    title: "O nas",
+    description: `Kim jesteśmy, jak pracujemy i czym różni się ${SITE_NAME} od agencji szablonowych.`,
+    alternates: {
+      canonical: canonicalLocale(locale, PATH),
+      languages: languageAlternates(PATH),
+    },
+    openGraph: {
+      locale: OG_LOCALE[locale],
+      url: canonicalLocale(locale, PATH),
+      title: `O nas | ${SITE_NAME}`,
+      description: `Zespół ${SITE_NAME} — strony i aplikacje webowe z myślą o utrzymaniu.`,
+    },
+  };
+}
+
+export default function ONasPage({ params }: PageProps) {
+  const locale = params.locale as AppLocale;
+  const ui = getUiMessages(locale);
+
   return (
     <>
       <div className="section-dark" style={{ paddingBlock: "clamp(3rem, 6vw, 4rem)" }}>
@@ -24,8 +43,8 @@ export default function ONasPage() {
           <Breadcrumbs
             light
             items={[
-              { label: "Strona główna", href: "/" },
-              { label: "O nas", href: "/o-nas" },
+              { label: ui.breadcrumbHome, href: withLocale(locale, "/") },
+              { label: ui.nav.about, href: withLocale(locale, PATH) },
             ]}
           />
           <span className="section-label-dash" style={{ color: "var(--gold)", marginTop: "1rem", display: "inline-flex" }}>
@@ -75,7 +94,7 @@ export default function ONasPage() {
               {
                 icon: Zap,
                 title: "Stack produkcyjny",
-                text: `Preferujemy sprawdzone narzędzia — m.in. ${GEO_STATS.stack} — żebyś nie został z prototypem na kolanach.`,
+                text: `Preferujemy sprawdzone narzędzia: ${STACK_TAGLINE} Żebyś nie został z prototypem na kolanach.`,
               },
             ].map(({ icon: Icon, title, text }) => (
               <li key={title} className="service-card">
@@ -89,7 +108,7 @@ export default function ONasPage() {
           </ul>
 
           <div style={{ marginTop: "3rem", textAlign: "center" }}>
-            <Link href="/kontakt" className="wp-btn-primary">
+            <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary">
               Porozmawiajmy <ArrowRight size={16} aria-hidden />
             </Link>
           </div>

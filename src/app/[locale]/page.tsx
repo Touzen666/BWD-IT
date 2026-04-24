@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import type { AppLocale } from "~/i18n/config";
+import { OG_LOCALE } from "~/i18n/config";
+import { withLocale } from "~/lib/locale-path";
+import { canonicalLocale, languageAlternates } from "~/lib/seo-locale";
 import {
   Code2,
   Globe,
@@ -19,9 +23,11 @@ import {
   TrendingUp,
   Users,
   Calendar,
-  Award,
+  Timer,
+  Palette,
+  Building2,
 } from "lucide-react";
-import { canonical } from "~/lib/seo";
+import { SITE_NAME } from "~/lib/seo";
 import {
   ABOUT_INTRO,
   CONTACT_SNIPPET,
@@ -33,29 +39,43 @@ import {
   USLUGI,
   PROJECTS,
 } from "~/data/content";
+import { TechIntegrationsGrid } from "~/components/TechIntegrationsGrid";
+import { PricingPackagesSection } from "~/components/PricingPackagesSection";
 import { GeoFaq } from "~/components/GeoFaq";
 import { GeoSpeakableSchema } from "~/components/GeoSpeakableSchema";
 import { PortfolioGallery } from "~/components/PortfolioGallery";
+import { ProblemyKlientowSection } from "~/components/ProblemyKlientowSection";
+import { SektoryKlientowSection } from "~/components/SektoryKlientowSection";
 
-export const metadata: Metadata = {
-  title: "BWD IT — Strony internetowe i aplikacje webowe",
-  description:
-    "Tworzymy nowoczesne strony WWW, sklepy online i aplikacje webowe. Next.js, React, TypeScript. Konsultacja, projekt, wdrożenie i utrzymanie.",
-  alternates: { canonical: canonical("/") },
-  openGraph: {
-    url: canonical("/"),
-    title: "BWD IT — Strony internetowe i aplikacje webowe",
+type PageProps = { params: { locale: string } };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = params.locale as AppLocale;
+  return {
+    title: `${SITE_NAME} — Strony internetowe i aplikacje webowe`,
     description:
-      "Tworzymy nowoczesne strony WWW, sklepy online i aplikacje webowe. Przejrzysty proces i jeden kontakt po stronie zespołu.",
-  },
-};
+      "Tworzymy nowoczesne strony WWW, sklepy online i aplikacje webowe. Next.js, React, TypeScript. Konsultacja, projekt, wdrożenie i utrzymanie.",
+    alternates: {
+      canonical: canonicalLocale(locale, "/"),
+      languages: languageAlternates("/"),
+    },
+    openGraph: {
+      locale: OG_LOCALE[locale],
+      url: canonicalLocale(locale, "/"),
+      title: `${SITE_NAME} — Strony internetowe i aplikacje webowe`,
+      description:
+        "Tworzymy nowoczesne strony WWW, sklepy online i aplikacje webowe. Przejrzysty proces i jeden kontakt po stronie zespołu.",
+    },
+  };
+}
 
-export default function HomePage() {
+export default function HomePage({ params }: PageProps) {
+  const locale = params.locale as AppLocale;
   const offer = OFFER;
 
   return (
     <>
-      <GeoSpeakableSchema />
+      <GeoSpeakableSchema locale={locale} />
 
       <section
         className="relative overflow-hidden"
@@ -104,7 +124,7 @@ export default function HomePage() {
               }}
             >
               Strony i aplikacje, które{" "}
-              <span style={{ color: "var(--gold)" }}>sprzedają i skalują się</span>
+              <span style={{ color: "var(--gold)" }}>sprzedają i skalują się w mgnieniu oka</span>
             </h1>
             <p
               style={{
@@ -115,15 +135,15 @@ export default function HomePage() {
                 maxWidth: "36rem",
               }}
             >
-              BWD IT — od landing page i serwisów firmowych po sklepy i panele SaaS. Jeden zespół: UX, frontend, backend i
+              {SITE_NAME} — od landing page i serwisów firmowych po sklepy i panele SaaS. Jeden zespół: UX, frontend, backend i
               wdrożenie.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.875rem", marginTop: "2.5rem" }}>
-              <Link href="/kontakt" className="wp-btn-primary">
+              <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary">
                 Bezpłatna konsultacja
                 <ArrowRight size={16} aria-hidden />
               </Link>
-              <Link href="/blog" className="wp-btn-outline">
+              <Link href={withLocale(locale, "/blog")} className="wp-btn-outline">
                 Blog
               </Link>
             </div>
@@ -136,7 +156,7 @@ export default function HomePage() {
           className="stats-split wp-section mx-auto max-w-content md:grid-cols-[2fr_3fr]"
           style={{ boxShadow: "var(--shadow-xl)" }}
         >
-          <div className="stats-split-left">
+          <div className="stats-split-left about-gold-panel">
             <span className="section-label-dash" style={{ color: "var(--navy)" }}>
               O zespole
             </span>
@@ -152,10 +172,10 @@ export default function HomePage() {
               <br />
               przy produktach webowych
             </h2>
-            <p style={{ fontSize: "0.9375rem", color: "rgba(10,18,30,0.75)", lineHeight: 1.7 }}>{ABOUT_INTRO}</p>
+            <p style={{ fontSize: "0.9375rem", lineHeight: 1.75 }}>{ABOUT_INTRO}</p>
             <div>
               <Link
-                href="/o-nas"
+                href={withLocale(locale, "/o-nas")}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -181,13 +201,17 @@ export default function HomePage() {
               { icon: TrendingUp, value: `${GEO_STATS.completedProjects}`, label: "Wdrożeń i iteracji" },
               { icon: Calendar, value: `${GEO_STATS.yearsOnMarket}+`, label: "Lat przy webie" },
               { icon: Users, value: "1 kontakt", label: "Jeden PM / tech lead" },
-              { icon: Award, value: GEO_STATS.stack, label: "Preferowany stack" },
+              {
+                icon: Timer,
+                value: `${GEO_STATS.basicProjectWeeksRange} tyg.`,
+                label: `Średni czas realizacji projektu podstawowego + ok. ${GEO_STATS.technicalDiscussionsWeeks} tyg. na rozmowy techniczne`,
+              },
             ].map(({ icon: Icon, value, label }) => (
-              <div key={label} className="stat-item">
+              <div key={label} className="stat-tile">
                 <span className="stat-icon">
                   <Icon size={18} aria-hidden />
                 </span>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <span className="stat-value">{value}</span>
                   <span className="stat-desc">{label}</span>
                 </div>
@@ -196,6 +220,18 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <section
+        className="section-light"
+        aria-labelledby="tech-stack-heading"
+        style={{ paddingBlock: "var(--section-py)" }}
+      >
+        <div className="wp-section mx-auto max-w-content">
+          <TechIntegrationsGrid headingId="tech-stack-heading" />
+        </div>
+      </section>
+
+      <PricingPackagesSection locale={locale} sectionId="ceny-i-pakiety" />
 
       <section
         className="section-white"
@@ -257,6 +293,18 @@ export default function HomePage() {
                 desc: "Śledzenie konwersji, schema.org, sitemap i audyty wydajności.",
                 img: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=80&auto=format&fit=crop",
               },
+              {
+                icon: Palette,
+                title: "Projekt UI/UX",
+                desc: "Architektura informacji, prototypy, design system i przygotowanie widoków pod wdrożenie.",
+                img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format&fit=crop",
+              },
+              {
+                icon: Building2,
+                title: "Modernizacja przedsiębiorstwa",
+                desc: "Audyt systemów, refaktor i migracje, integracje oraz uporządkowanie procesów cyfrowych.",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80&auto=format&fit=crop",
+              },
             ].map(({ icon: Icon, title, desc, img }) => (
               <li key={title}>
                 <div className="spc">
@@ -296,6 +344,10 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      <SektoryKlientowSection locale={locale} />
+
+      <ProblemyKlientowSection locale={locale} />
 
       <section
         className="section-light"
@@ -355,11 +407,11 @@ export default function HomePage() {
               </ul>
 
               <div style={{ marginTop: "1.5rem", display: "flex", flexWrap: "wrap", gap: "0.625rem" }}>
-                <Link href="/kontakt" className="wp-btn-primary" style={{ fontSize: "0.875rem" }}>
+                <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary" style={{ fontSize: "0.875rem" }}>
                   Umów konsultację <ArrowRight size={14} aria-hidden />
                 </Link>
                 <Link
-                  href="/uslugi"
+                  href={withLocale(locale, "/uslugi")}
                   style={{ fontSize: "0.8125rem", color: "var(--gold)", fontWeight: 600, alignSelf: "center" }}
                   className="hover:underline"
                 >
@@ -413,11 +465,11 @@ export default function HomePage() {
               </ul>
 
               <div style={{ marginTop: "1.5rem", display: "flex", flexWrap: "wrap", gap: "0.625rem" }}>
-                <Link href="/kontakt" className="wp-btn-primary" style={{ fontSize: "0.875rem" }}>
+                <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary" style={{ fontSize: "0.875rem" }}>
                   Zapytaj o SLA <ArrowRight size={14} aria-hidden />
                 </Link>
                 <Link
-                  href="/o-nas"
+                  href={withLocale(locale, "/o-nas")}
                   style={{ fontSize: "0.8125rem", color: "var(--gold)", fontWeight: 600, alignSelf: "center" }}
                   className="hover:underline"
                 >
@@ -458,7 +510,7 @@ export default function HomePage() {
               nie kończy życia w dniu launchu.
             </p>
             <Link
-              href="/blog"
+              href={withLocale(locale, "/blog")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -488,7 +540,7 @@ export default function HomePage() {
               lineHeight: 1.25,
             }}
           >
-            Dlaczego firmy wybierają BWD IT
+            Dlaczego firmy wybierają {SITE_NAME}
           </h2>
           <p style={{ fontSize: "0.9375rem", color: "rgba(10,18,30,0.72)", lineHeight: 1.72 }}>
             Pracujemy w krótkich iteracjach z podglądem na stagingu. Masz wgląd w repozytorium, backlog i postęp — bez
@@ -547,14 +599,14 @@ export default function HomePage() {
             Od UX po hosting — wybieramy narzędzia pod Twój etap: MVP, skalowanie sprzedaży lub migrację z legacy.
           </p>
           <div style={{ marginTop: "2rem", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.5rem" }}>
-            {USLUGI.slice(0, 14).map((nazwa) => (
+            {USLUGI.map((nazwa) => (
               <span key={nazwa} className="wp-tag">
                 {nazwa}
               </span>
             ))}
           </div>
           <div style={{ marginTop: "2rem" }}>
-            <Link href="/uslugi" className="wp-btn-primary">
+            <Link href={withLocale(locale, "/uslugi")} className="wp-btn-primary">
               Zobacz listę usług <ArrowRight size={15} aria-hidden />
             </Link>
           </div>
@@ -565,26 +617,42 @@ export default function HomePage() {
         <div className="wp-section mx-auto" style={{ maxWidth: "54rem" }}>
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
             <span className="section-label">FAQ</span>
-            <h2 id="faq-heading" style={{ marginTop: "0.5rem" }}>
-              Masz <span style={{ color: "var(--gold)" }}>pytania?</span>
+            <h2
+              id="faq-heading"
+              style={{
+                marginTop: "0.5rem",
+                fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
+                fontWeight: 800,
+                fontSize: "clamp(1.35rem, 3vw, 1.85rem)",
+                color: "var(--charcoal)",
+                lineHeight: 1.25,
+              }}
+            >
+              FAQ —{" "}
+              <span
+                style={{
+                  borderBottom: "3px solid var(--gold)",
+                  paddingBottom: "0.12em",
+                }}
+              >
+                strony internetowe
+              </span>{" "}
+              Rzeszów
             </h2>
+            <p style={{ marginTop: "0.75rem", color: "var(--slate)", maxWidth: "36rem", marginInline: "auto" }}>
+              Odpowiedzi dla firm z Rzeszowa i całego Podkarpacia — pracujemy też zdalnie w całej Polsce.
+            </p>
           </div>
           <GeoFaq items={FAQ_ITEMS} />
         </div>
       </section>
 
-      <section className="section-light" aria-labelledby="projects-heading" style={{ paddingBlock: "var(--section-py)" }}>
+      <section
+        className="portfolio-showcase-section"
+        aria-labelledby="projects-heading"
+        style={{ paddingBlock: "var(--section-py)" }}
+      >
         <div className="wp-section mx-auto max-w-content">
-          <div style={{ textAlign: "center", maxWidth: "40rem", margin: "0 auto" }}>
-            <span className="section-label">Realizacje</span>
-            <h2 id="projects-heading" style={{ marginTop: "0.5rem" }}>
-              Wybrane <span style={{ color: "var(--gold)" }}>projekty</span>
-            </h2>
-            <p style={{ marginTop: "0.875rem", color: "var(--slate)" }}>
-              Case studies i referencje — szczegóły omawiamy przy NDA. Poniżej przykładowe kategorie wdrożeń.
-            </p>
-          </div>
-
           <PortfolioGallery projects={PROJECTS} />
         </div>
       </section>
@@ -816,7 +884,7 @@ export default function HomePage() {
           </div>
 
           <div style={{ textAlign: "center", marginTop: "3rem" }}>
-            <Link href="/kontakt" className="wp-btn-primary" style={{ fontSize: "1rem", padding: "0.9rem 2.5rem" }}>
+            <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary" style={{ fontSize: "1rem", padding: "0.9rem 2.5rem" }}>
               Formularz kontaktowy <ArrowRight size={16} aria-hidden />
             </Link>
           </div>

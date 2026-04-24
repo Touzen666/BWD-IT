@@ -1,279 +1,220 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, useCallback } from "react";
+import Link from "next/link";
+import { useCallback, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Project, ProjectCategory, ProjectStatus } from "~/data/content";
-
-type CategoryFilter = "wszystkie" | ProjectCategory;
-type StatusFilter = "wszystkie" | ProjectStatus;
+import { PORTFOLIO_SECTION, type Project } from "~/data/content";
+import { useLocale } from "~/components/LocaleProvider";
+import { withLocale } from "~/lib/locale-path";
 
 type Props = { projects: Project[] };
 
-const CATEGORY_FILTERS: { label: string; value: CategoryFilter }[] = [
-  { label: "Wszystkie typy", value: "wszystkie" },
-  { label: "Strony WWW", value: "strony-www" },
-  { label: "Sklepy", value: "sklepy" },
-  { label: "Aplikacje web", value: "aplikacje-web" },
-];
+const OFFSETS = [-2, -1, 0, 1, 2] as const;
 
-const STATUS_FILTERS: { label: string; value: StatusFilter }[] = [
-  { label: "Wszystkie statusy", value: "wszystkie" },
-  { label: "W realizacji", value: "W realizacji" },
-  { label: "Ukończone", value: "Ukończone" },
-];
+function wrapIndex(i: number, n: number): number {
+  return ((i % n) + n) % n;
+}
 
 export function PortfolioGallery({ projects }: Props) {
-  const [catFilter, setCatFilter] = useState<CategoryFilter>("wszystkie");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("wszystkie");
+  const locale = useLocale();
+  const n = projects.length;
   const [activeIndex, setActiveIndex] = useState(0);
-  const trackRef = useRef<HTMLUListElement>(null);
 
-  const filtered = projects.filter((p) => {
-    if (catFilter !== "wszystkie" && p.category !== catFilter) return false;
-    if (statusFilter !== "wszystkie" && p.status !== statusFilter) return false;
-    return true;
-  });
+  const prev = useCallback(() => {
+    setActiveIndex((i) => wrapIndex(i - 1, n));
+  }, [n]);
 
-  const scrollTo = useCallback((index: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const items = track.querySelectorAll<HTMLLIElement>("li");
-    const target = items[index];
-    if (!target) return;
-    track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: "smooth" });
-    setActiveIndex(index);
-  }, []);
+  const next = useCallback(() => {
+    setActiveIndex((i) => wrapIndex(i + 1, n));
+  }, [n]);
 
-  const prev = () => scrollTo(Math.max(0, activeIndex - 1));
-  const next = () => scrollTo(Math.min(filtered.length - 1, activeIndex + 1));
-
-  const handleScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const items = track.querySelectorAll<HTMLLIElement>("li");
-    let closest = 0;
-    let minDist = Infinity;
-    items.forEach((item, i) => {
-      const dist = Math.abs(item.offsetLeft - track.offsetLeft - track.scrollLeft);
-      if (dist < minDist) {
-        minDist = dist;
-        closest = i;
-      }
-    });
-    setActiveIndex(closest);
-  }, []);
-
-  function applyFilter(type: "cat" | "status", value: CategoryFilter | StatusFilter) {
-    if (type === "cat") setCatFilter(value as CategoryFilter);
-    else setStatusFilter(value as StatusFilter);
-    setActiveIndex(0);
-    requestAnimationFrame(() => {
-      const track = trackRef.current;
-      if (track) track.scrollLeft = 0;
-    });
+  if (n === 0) {
+    return <p style={{ textAlign: "center", color: "var(--slate)" }}>Brak realizacji do wyświetlenia.</p>;
   }
 
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.5rem" }}>
-        {CATEGORY_FILTERS.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => applyFilter("cat", item.value)}
-            className={`wp-tag ${catFilter === item.value ? "wp-tag-active" : ""}`}
-          >
-            {item.label}
-          </button>
-        ))}
-        {STATUS_FILTERS.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => applyFilter("status", item.value)}
-            className={`wp-tag ${statusFilter === item.value ? "wp-tag-active" : ""}`}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div style={{ textAlign: "center", maxWidth: "44rem", margin: "0 auto" }}>
+        <p className="portfolio-showcase-eyebrow">{PORTFOLIO_SECTION.eyebrow}</p>
+        <h2 id="projects-heading" className="portfolio-showcase-title" style={{ marginTop: "0.65rem" }}>
+          {PORTFOLIO_SECTION.title}
+        </h2>
+        <span className="portfolio-showcase-underline" aria-hidden />
+        <p style={{ marginTop: "1rem", fontSize: "0.9375rem", color: "var(--charcoal-soft)", lineHeight: 1.65 }}>
+          {PORTFOLIO_SECTION.intro}
+        </p>
       </div>
 
-      {filtered.length === 0 ? (
-        <p style={{ textAlign: "center", marginTop: "3rem", color: "var(--slate)" }}>
-          Brak realizacji dla wybranych filtrów.
-        </p>
-      ) : (
-        <div style={{ marginTop: "2.5rem" }}>
-          <div style={{ position: "relative" }}>
-            <ul
-              ref={trackRef}
-              onScroll={handleScroll}
-              className="slider-track"
-              style={{
-                display: "flex",
-                gap: "1.5rem",
-                overflowX: "auto",
-                scrollSnapType: "x mandatory",
-                scrollbarWidth: "none",
-                msOverflowStyle: "none",
-                listStyle: "none",
-                paddingBottom: "0.5rem",
-              }}
-            >
-              {filtered.map((project, idx) => (
-                <li
-                  key={project.id}
-                  style={{
-                    flex: "0 0 clamp(260px, 32vw, 360px)",
-                    scrollSnapAlign: "start",
-                  }}
+      <div style={{ position: "relative", marginTop: "0.5rem" }}>
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Poprzednia realizacja"
+          className="hidden sm:flex"
+          style={{
+            position: "absolute",
+            left: "0",
+            top: "50%",
+            transform: "translateY(-50%)",
+            zIndex: 20,
+            width: "2.5rem",
+            height: "2.5rem",
+            borderRadius: "var(--radius-full)",
+            border: "1px solid rgba(124, 92, 219, 0.25)",
+            background: "var(--white)",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            color: "#5b4bb0",
+            boxShadow: "var(--shadow-md)",
+          }}
+        >
+          <ChevronLeft size={20} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Następna realizacja"
+          className="hidden sm:flex"
+          style={{
+            position: "absolute",
+            right: "0",
+            top: "50%",
+            transform: "translateY(-50%)",
+            zIndex: 20,
+            width: "2.5rem",
+            height: "2.5rem",
+            borderRadius: "var(--radius-full)",
+            border: "1px solid rgba(124, 92, 219, 0.25)",
+            background: "var(--white)",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            color: "#5b4bb0",
+            boxShadow: "var(--shadow-md)",
+          }}
+        >
+          <ChevronRight size={20} aria-hidden />
+        </button>
+
+        <div className="portfolio-showcase-stage">
+          {OFFSETS.map((off) => {
+            const idx = wrapIndex(activeIndex + off, n);
+            const project = projects[idx];
+            const isCenter = off === 0;
+            const dist = Math.abs(off);
+            const scale = isCenter ? 1 : dist === 1 ? 0.88 : 0.78;
+            const opacity = isCenter ? 1 : dist === 1 ? 0.68 : 0.48;
+            const zIdx = isCenter ? 10 : 5 - dist;
+            const translateX = off * (isCenter ? 0 : dist === 1 ? -12 : -8);
+
+            return (
+              <div
+                key={`${off}-${project.id}`}
+                className="portfolio-showcase-card-wrap"
+                data-slot={String(off)}
+                style={{
+                  transform: `translateX(${translateX}px) scale(${scale})`,
+                  opacity,
+                  zIndex: zIdx,
+                  marginLeft: off === -2 ? 0 : "-2.25rem",
+                }}
+              >
+                <article
+                  className={`portfolio-showcase-card ${isCenter ? "portfolio-showcase-card--center" : ""}`}
+                  aria-current={isCenter ? "true" : undefined}
                 >
-                  <article className="wp-card" style={{ overflow: "hidden", height: "100%" }}>
-                    <div style={{ position: "relative", aspectRatio: "4/3", background: "var(--offwhite-warm)" }}>
-                      <Image
-                        src={project.image_url}
-                        alt={project.title}
-                        fill
-                        loading={idx < 3 ? "eager" : "lazy"}
-                        className="object-cover"
-                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px"
-                      />
-                      <span
-                        style={{
-                          position: "absolute",
-                          top: "0.625rem",
-                          right: "0.625rem",
-                          background: "rgba(10,18,30,0.85)",
-                          color: "var(--white)",
-                          fontSize: "0.6875rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.06em",
-                          padding: "0.25rem 0.625rem",
-                          borderRadius: "var(--radius-full)",
-                        }}
-                      >
-                        {project.status}
-                      </span>
-                    </div>
-                    <div style={{ padding: "1.25rem 1.5rem" }}>
+                  <div style={{ position: "relative", aspectRatio: "4 / 5", background: "#e8e4f2" }}>
+                    <Image
+                      src={project.image_url}
+                      alt={isCenter ? `Zrzut realizacji: ${project.title}` : ""}
+                      fill
+                      sizes="(max-width: 640px) 70vw, 300px"
+                      className="object-cover"
+                      priority={isCenter}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background: "linear-gradient(to top, rgba(15,31,46,0.75) 0%, transparent 45%)",
+                        pointerEvents: "none",
+                      }}
+                    />
+                    <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0.65rem 0.75rem" }}>
                       <p
                         style={{
                           fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
                           fontWeight: 700,
-                          fontSize: "1rem",
-                          color: "var(--charcoal)",
+                          fontSize: isCenter ? "0.8125rem" : "0.6875rem",
+                          color: "var(--white)",
+                          lineHeight: 1.3,
+                          textShadow: "0 1px 4px rgba(0,0,0,0.35)",
                         }}
                       >
                         {project.title}
                       </p>
                       <p
                         style={{
-                          marginTop: "0.4rem",
-                          fontSize: "0.875rem",
-                          color: "var(--slate)",
-                          lineHeight: 1.55,
-                          overflow: "hidden",
-                          display: "-webkit-box",
+                          marginTop: "0.2rem",
+                          fontSize: "0.65rem",
+                          color: "rgba(255,255,255,0.85)",
+                          lineHeight: 1.35,
+                          display: isCenter ? "-webkit-box" : "none",
                           WebkitLineClamp: 2,
                           WebkitBoxOrient: "vertical",
+                          overflow: "hidden",
                         }}
                       >
                         {project.description}
                       </p>
                     </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-
-            <button
-              type="button"
-              onClick={prev}
-              disabled={activeIndex === 0}
-              aria-label="Poprzedni projekt"
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: "-1.25rem",
-                transform: "translateY(-50%)",
-                width: "2.75rem",
-                height: "2.75rem",
-                borderRadius: "var(--radius-full)",
-                background: "var(--white)",
-                border: "1px solid var(--border)",
-                boxShadow: "var(--shadow-md)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                color: "var(--charcoal)",
-                transition: "background var(--transition), color var(--transition), opacity var(--transition)",
-                opacity: activeIndex === 0 ? 0.35 : 1,
-                zIndex: 10,
-              }}
-            >
-              <ChevronLeft size={20} aria-hidden />
-            </button>
-
-            <button
-              type="button"
-              onClick={next}
-              disabled={activeIndex === filtered.length - 1}
-              aria-label="Następny projekt"
-              style={{
-                position: "absolute",
-                top: "50%",
-                right: "-1.25rem",
-                transform: "translateY(-50%)",
-                width: "2.75rem",
-                height: "2.75rem",
-                borderRadius: "var(--radius-full)",
-                background: "var(--white)",
-                border: "1px solid var(--border)",
-                boxShadow: "var(--shadow-md)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                color: "var(--charcoal)",
-                transition: "background var(--transition), color var(--transition), opacity var(--transition)",
-                opacity: activeIndex === filtered.length - 1 ? 0.35 : 1,
-                zIndex: 10,
-              }}
-            >
-              <ChevronRight size={20} aria-hidden />
-            </button>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Nawigacja slidera"
-            style={{ display: "flex", justifyContent: "center", gap: "0.5rem", marginTop: "1.5rem" }}
-          >
-            {filtered.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                role="tab"
-                aria-selected={i === activeIndex}
-                aria-label={`Projekt ${i + 1}`}
-                onClick={() => scrollTo(i)}
-                style={{
-                  width: i === activeIndex ? "1.75rem" : "0.5rem",
-                  height: "0.5rem",
-                  borderRadius: "var(--radius-full)",
-                  background: i === activeIndex ? "var(--gold)" : "var(--border-strong)",
-                  border: "none",
-                  padding: 0,
-                  cursor: "pointer",
-                  transition: "width 0.3s ease, background 0.3s ease",
-                }}
-              />
-            ))}
-          </div>
+                    {isCenter ? (
+                      <span
+                        style={{
+                          position: "absolute",
+                          top: "0.5rem",
+                          right: "0.5rem",
+                          background: "rgba(255,255,255,0.92)",
+                          color: "#5b4bb0",
+                          fontSize: "0.625rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.04em",
+                          padding: "0.2rem 0.5rem",
+                          borderRadius: "var(--radius-full)",
+                        }}
+                      >
+                        {project.status}
+                      </span>
+                    ) : null}
+                  </div>
+                </article>
+              </div>
+            );
+          })}
         </div>
-      )}
+
+        <div className="portfolio-showcase-dots" role="tablist" aria-label="Wybór realizacji">
+          {projects.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === activeIndex}
+              aria-label={`Realizacja ${i + 1} z ${n}`}
+              onClick={() => setActiveIndex(i)}
+              className={`portfolio-showcase-dot ${i === activeIndex ? "portfolio-showcase-dot--active" : ""}`}
+            />
+          ))}
+        </div>
+
+        <div style={{ textAlign: "center" }}>
+          <Link href={withLocale(locale, PORTFOLIO_SECTION.ctaHref)} className="portfolio-showcase-cta">
+            {PORTFOLIO_SECTION.ctaLabel}
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

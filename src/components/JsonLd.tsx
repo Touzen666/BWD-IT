@@ -1,6 +1,12 @@
-import { BASE_URL, SITE_NAME, DEFAULT_DESCRIPTION } from "~/lib/seo";
+import { BASE_URL, SITE_NAME, DEFAULT_DESCRIPTION, siteLogoAbsoluteUrl } from "~/lib/seo";
+import { CONTACT_SNIPPET } from "~/data/content";
+import type { AppLocale } from "~/i18n/config";
+import { SCHEMA_LANG } from "~/i18n/config";
+import { canonicalLocale } from "~/lib/seo-locale";
 
-export function JsonLd() {
+export function JsonLd({ locale }: { locale: AppLocale }) {
+  const contactUrl = canonicalLocale(locale, "/kontakt");
+
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -8,7 +14,7 @@ export function JsonLd() {
     name: SITE_NAME,
     url: BASE_URL,
     description: DEFAULT_DESCRIPTION,
-    logo: `${BASE_URL}/logo.png`,
+    logo: siteLogoAbsoluteUrl(),
   };
 
   const website = {
@@ -20,10 +26,10 @@ export function JsonLd() {
     publisher: { "@id": `${BASE_URL}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
-      target: { "@type": "EntryPoint", url: `${BASE_URL}/kontakt` },
+      target: { "@type": "EntryPoint", url: contactUrl },
       "query-input": "required name=query",
     },
-    inLanguage: "pl-PL",
+    inLanguage: [SCHEMA_LANG.pl, SCHEMA_LANG.uk, SCHEMA_LANG.en, SCHEMA_LANG.de],
   };
 
   const professionalService = {
@@ -35,18 +41,27 @@ export function JsonLd() {
     url: BASE_URL,
     serviceType: [
       "Tworzenie stron internetowych",
-      "Sklepy internetowe",
+      "Sklepy internetowe i e-commerce",
+      "Sklepy połączone z Facebook i TikTok (katalogi, piksele, API zdarzeń)",
+      "Panel afiliacyjny i programy partnerskie",
       "Aplikacje webowe",
+      "Własne komponenty webowe do osadzenia na stronach WWW",
+      "Własny system CMS (WordPress / Squarespace — podobny model pracy z treścią)",
+      "Projektowanie UI/UX, prototypy i design system",
+      "Modernizacja przedsiębiorstwa (IT, procesy, integracje)",
+      "Remont i aranżacja lokalu lub biura",
+      "SEO techniczne i pozycjonowanie",
+      "Wizytówka Google (Google Business Profile) — konfiguracja i optymalizacja",
       "Utrzymanie i rozwój oprogramowania",
     ],
     areaServed: { "@type": "Country", name: "Poland" },
     contactPoint: {
       "@type": "ContactPoint",
-      url: `${BASE_URL}/kontakt`,
+      url: contactUrl,
       contactType: "customer service",
-      availableLanguage: "Polish",
-      telephone: "+48 690 000 000",
-      email: "kontakt@bwd-it.pl",
+      availableLanguage: ["Polish", "Ukrainian", "English", "German"],
+      telephone: CONTACT_SNIPPET.phone.replace(/\s/g, ""),
+      email: CONTACT_SNIPPET.email,
     },
   };
 

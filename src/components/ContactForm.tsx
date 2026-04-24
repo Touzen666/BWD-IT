@@ -9,6 +9,7 @@ const defaultValues: ContactInput = {
   email: "",
   phone: "",
   message: "",
+  subject: "strona",
 };
 
 const inputStyle: React.CSSProperties = {
@@ -61,9 +62,21 @@ export function ContactForm() {
     }
     setErrors({});
     setStatus("sending");
-    await new Promise((r) => setTimeout(r, 800));
-    setStatus("success");
-    setForm(defaultValues);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(result.data),
+      });
+      if (!res.ok) {
+        setStatus("error");
+        return;
+      }
+      setStatus("success");
+      setForm(defaultValues);
+    } catch {
+      setStatus("error");
+    }
   };
 
   if (status === "success") {
@@ -225,7 +238,13 @@ export function ContactForm() {
         <select
           id="contact-subject"
           name="subject"
-          defaultValue=""
+          value={form.subject}
+          onChange={(e) => {
+            const v = e.target.value;
+            if (v === "strona" || v === "sklep" || v === "aplikacja" || v === "utrzymanie" || v === "inne") {
+              setForm((prev) => ({ ...prev, subject: v }));
+            }
+          }}
           style={{ ...inputStyle, cursor: "pointer" }}
           onFocus={(e) => {
             e.target.style.borderColor = "var(--gold)";
@@ -236,9 +255,6 @@ export function ContactForm() {
             e.target.style.boxShadow = "none";
           }}
         >
-          <option value="" disabled>
-            Wybierz temat…
-          </option>
           <option value="strona">Nowa strona WWW</option>
           <option value="sklep">Sklep internetowy</option>
           <option value="aplikacja">Aplikacja webowa</option>
@@ -313,8 +329,8 @@ export function ContactForm() {
       </button>
 
       <p style={{ fontSize: "0.75rem", color: "var(--slate)", lineHeight: 1.6 }}>
-        Pola oznaczone <span style={{ color: "var(--gold)", fontWeight: 700 }}>*</span> są wymagane. Formularz demo —
-        podłącz endpoint lub usługę e-mail w produkcji.
+        Pola oznaczone <span style={{ color: "var(--gold)", fontWeight: 700 }}>*</span> są wymagane. Odpowiadamy zazwyczaj
+        w ciągu 24 godzin roboczych.
       </p>
     </form>
   );

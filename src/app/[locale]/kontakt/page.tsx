@@ -2,23 +2,41 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
 import { ContactForm } from "~/components/ContactForm";
-import { canonical } from "~/lib/seo";
+import { SITE_NAME } from "~/lib/seo";
 import { CONTACT_SNIPPET } from "~/data/content";
 import { Breadcrumbs } from "~/components/Breadcrumbs";
+import type { AppLocale } from "~/i18n/config";
+import { OG_LOCALE } from "~/i18n/config";
+import { withLocale } from "~/lib/locale-path";
+import { canonicalLocale, languageAlternates } from "~/lib/seo-locale";
+import { getUiMessages } from "~/messages/ui";
 
-export const metadata: Metadata = {
-  title: "Kontakt — Bezpłatna konsultacja | BWD IT",
-  description:
-    "Skontaktuj się z BWD IT: konsultacja stron WWW, sklepów i aplikacji webowych. Odpowiadamy w 24 godziny robocze.",
-  alternates: { canonical: canonical("/kontakt") },
-  openGraph: {
-    url: canonical("/kontakt"),
-    title: "Kontakt | BWD IT",
-    description: "Formularz kontaktowy i dane teleadresowe BWD IT.",
-  },
-};
+type PageProps = { params: { locale: string } };
 
-export default function KontaktPage() {
+const PATH = "/kontakt";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = params.locale as AppLocale;
+  return {
+    title: `Kontakt — Bezpłatna konsultacja | ${SITE_NAME}`,
+    description: `Skontaktuj się z ${SITE_NAME}: konsultacja stron WWW, sklepów i aplikacji webowych. Odpowiadamy w 24 godziny robocze.`,
+    alternates: {
+      canonical: canonicalLocale(locale, PATH),
+      languages: languageAlternates(PATH),
+    },
+    openGraph: {
+      locale: OG_LOCALE[locale],
+      url: canonicalLocale(locale, PATH),
+      title: `Kontakt | ${SITE_NAME}`,
+      description: `Formularz kontaktowy i dane teleadresowe ${SITE_NAME}.`,
+    },
+  };
+}
+
+export default function KontaktPage({ params }: PageProps) {
+  const locale = params.locale as AppLocale;
+  const ui = getUiMessages(locale);
+
   return (
     <>
       <div className="section-dark" style={{ paddingBlock: "clamp(3rem, 6vw, 5rem)" }}>
@@ -26,8 +44,8 @@ export default function KontaktPage() {
           <Breadcrumbs
             light
             items={[
-              { label: "Strona główna", href: "/" },
-              { label: "Kontakt", href: "/kontakt" },
+              { label: ui.breadcrumbHome, href: withLocale(locale, "/") },
+              { label: ui.nav.contact, href: withLocale(locale, PATH) },
             ]}
           />
           <span className="section-label-dash" style={{ color: "var(--gold)", marginTop: "1rem", display: "inline-flex" }}>
@@ -171,18 +189,35 @@ export default function KontaktPage() {
               <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.65 }}>
                 Wyślij link do obecnej strony lub makiet — wrócimy z pytaniami doprecyzowującymi.
               </p>
-              <a
-                href={`mailto:${CONTACT_SNIPPET.email}?subject=Brief%20projektu`}
-                className="wp-btn-primary"
-                style={{ justifyContent: "center" }}
-              >
-                <Mail size={15} aria-hidden /> Napisz e-mail
-              </a>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                <a
+                  href={`mailto:${CONTACT_SNIPPET.email}?subject=Brief%20projektu`}
+                  className="wp-btn-primary"
+                  style={{ justifyContent: "center" }}
+                >
+                  <Mail size={15} aria-hidden /> Napisz e-mail
+                </a>
+                <Link
+                  href="#formularz-kontaktowy"
+                  style={{
+                    textAlign: "center",
+                    fontSize: "0.875rem",
+                    fontWeight: 700,
+                    color: "var(--gold)",
+                    textDecoration: "none",
+                  }}
+                  className="hover:underline"
+                >
+                  Przejdź do formularza
+                </Link>
+              </div>
             </div>
           </aside>
 
           <div
+            id="formularz-kontaktowy"
             style={{
+              scrollMarginTop: "5.5rem",
               background: "var(--white)",
               border: "1px solid var(--border)",
               padding: "clamp(1.5rem, 4vw, 2.5rem)",
@@ -201,11 +236,12 @@ export default function KontaktPage() {
               Wyślij zapytanie
             </h2>
             <p style={{ fontSize: "0.875rem", color: "var(--slate)", marginBottom: "1.75rem", lineHeight: 1.6 }}>
-              Pola oznaczone gwiazdką są wymagane. Wersja demonstracyjna formularza — podłącz API w produkcji.
+              Pola oznaczone gwiazdką są wymagane. Wiadomość trafia na skrzynkę obsługi — odpowiadamy w ciągu 24 godzin
+              roboczych.
             </p>
             <ContactForm />
             <p style={{ marginTop: "1.5rem", fontSize: "0.8125rem", color: "var(--slate)" }}>
-              <Link href="/uslugi" className="text-[--gold] hover:underline" style={{ fontWeight: 600 }}>
+              <Link href={withLocale(locale, "/uslugi")} className="text-[--gold] hover:underline" style={{ fontWeight: 600 }}>
                 Zobacz usługi <ArrowRight size={12} className="inline" aria-hidden />
               </Link>
             </p>

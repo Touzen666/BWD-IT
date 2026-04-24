@@ -16,7 +16,7 @@ const config: Config = {
         "border-strong": "#cbd5e1",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "wp-sm": "0.375rem",

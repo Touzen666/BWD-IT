@@ -1,13 +1,31 @@
 import Link from "next/link";
+import { SiteLogoLink } from "~/components/SiteLogoLink";
+import { LocaleSwitcher } from "~/components/LocaleSwitcher";
+import type { AppLocale } from "~/i18n/config";
+import { getUiMessages } from "~/messages/ui";
+import { withLocale } from "~/lib/locale-path";
 
-const nav = [
-  { href: "/", label: "Strona główna" },
-  { href: "/uslugi", label: "Usługi" },
-  { href: "/blog", label: "Blog" },
-  { href: "/o-nas", label: "O nas" },
-] as const;
+type Props = { locale: AppLocale };
 
-export function Header() {
+export function Header({ locale }: Props) {
+  const t = getUiMessages(locale).nav;
+
+  const nav = [
+    { href: "/", label: t.home },
+    { href: "/uslugi", label: t.services },
+    { href: "/#ceny-i-pakiety", label: t.pricingAnchor },
+    { href: "/cennik", label: t.pricing },
+    { href: "/blog", label: t.blog },
+    { href: "/case-studies", label: t.caseStudies },
+    { href: "/baza-wiedzy", label: t.knowledgeBase },
+    { href: "/co-to-jest", label: t.glossary },
+    { href: "/o-nas", label: t.about },
+    { href: "/kontakt", label: t.contact },
+  ] as const;
+
+  const navLinkClass =
+    "inline-flex max-w-[4.35rem] flex-col items-center justify-center text-center text-[0.7rem] font-semibold leading-[1.15] text-[var(--charcoal-soft)] transition-colors hover:bg-[var(--offwhite-warm)] hover:text-[var(--navy)] sm:min-h-[2.85rem] sm:max-w-[5rem] sm:px-1.5 sm:text-[0.8125rem] md:max-w-[5.35rem] md:px-2 md:text-[0.8125rem] lg:max-w-[6rem] lg:text-[0.875rem] xl:max-w-[6.75rem]";
+
   return (
     <header
       className="sticky top-0 z-50"
@@ -19,40 +37,14 @@ export function Header() {
         boxShadow: "0 1px 0 0 var(--border), var(--shadow-sm)",
       }}
     >
-      <div
-        className="wp-section mx-auto flex max-w-content items-center justify-between"
-        style={{ paddingBlock: "0.875rem" }}
-      >
-        <Link href="/" className="group flex flex-col leading-tight" aria-label="BWD IT — strona główna">
-          <span
-            style={{
-              fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
-              fontSize: "clamp(1.05rem, 2vw, 1.25rem)",
-              fontWeight: 800,
-              letterSpacing: "-0.02em",
-              color: "var(--navy)",
-              transition: "color var(--transition)",
-            }}
-            className="group-hover:text-[--gold]"
-          >
-            BWD IT
-          </span>
-          <span
-            style={{
-              fontSize: "0.6875rem",
-              fontWeight: 600,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "var(--gold)",
-            }}
-          >
-            Strony WWW · aplikacje web
-          </span>
-        </Link>
+      <div className="wp-section mx-auto flex max-w-content items-center gap-2 py-4 sm:gap-3 sm:py-5 md:gap-4 md:py-6">
+        <div className="shrink-0">
+          <SiteLogoLink context="header" locale={locale} />
+        </div>
 
-        <details className="relative sm:hidden">
+        <details className="relative ml-auto sm:hidden">
           <summary
-            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center"
+            className="flex h-12 w-12 cursor-pointer list-none items-center justify-center"
             style={{
               borderRadius: "var(--radius-md)",
               border: "1.5px solid var(--border)",
@@ -87,7 +79,7 @@ export function Header() {
               {nav.map(({ href, label }) => (
                 <li key={href}>
                   <Link
-                    href={href}
+                    href={withLocale(locale, href)}
                     style={{
                       display: "block",
                       padding: "0.7rem 1rem",
@@ -105,42 +97,36 @@ export function Header() {
                 </li>
               ))}
               <li className="mt-2 border-t pt-2" style={{ borderColor: "var(--border)" }}>
-                <Link href="/kontakt" className="wp-btn-primary w-full justify-center">
-                  Bezpłatna konsultacja
+                <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary w-full justify-center">
+                  {t.consultation}
                 </Link>
               </li>
             </ul>
           </nav>
         </details>
 
-        <nav aria-label="Główna nawigacja" className="hidden items-center gap-1 sm:flex">
+        <nav
+          aria-label="Główna nawigacja"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-0 px-1 sm:flex md:gap-0.5 md:px-2 lg:gap-1"
+        >
           {nav.map(({ href, label }) => (
             <Link
               key={href}
-              href={href}
-              style={{
-                display: "inline-block",
-                padding: "0.45rem 0.875rem",
-                borderRadius: "var(--radius-md)",
-                fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
-                fontSize: "0.875rem",
-                fontWeight: 600,
-                color: "var(--charcoal-soft)",
-                transition: "color var(--transition), background var(--transition)",
-              }}
-              className="hover:bg-[--offwhite-warm] hover:text-[--navy]"
+              href={withLocale(locale, href)}
+              className={`${navLinkClass} rounded-[var(--radius-md)] py-1.5`}
+              style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
             >
-              {label}
+              <span className="hyphens-auto break-words [overflow-wrap:anywhere]">{label}</span>
             </Link>
           ))}
-          <Link
-            href="/kontakt"
-            className="wp-btn-primary ml-3"
-            style={{ padding: "0.55rem 1.35rem", fontSize: "0.875rem" }}
-          >
-            Bezpłatna konsultacja
-          </Link>
         </nav>
+
+        <div className="hidden shrink-0 items-center gap-2 sm:flex md:gap-3">
+          <LocaleSwitcher currentLocale={locale} />
+          <Link href={withLocale(locale, "/kontakt")} className="wp-btn-primary whitespace-nowrap px-3 py-2.5 text-sm md:px-4 md:py-3 md:text-[0.9375rem]">
+            {t.consultation}
+          </Link>
+        </div>
       </div>
     </header>
   );

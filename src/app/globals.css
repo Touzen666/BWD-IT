@@ -500,14 +500,64 @@
   }
 
   .stats-split-right {
-    background: var(--white);
-    padding: clamp(2rem, 4vw, 3.5rem);
+    background: var(--offwhite-warm);
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0;
+    gap: 0.75rem;
+    align-content: stretch;
     box-shadow: var(--shadow-lg);
   }
 
+  /* Złoty panel „O zespole” — wyższy kontrast tekstu */
+  .about-gold-panel p {
+    color: #0f1f2e;
+    font-weight: 500;
+    opacity: 0.95;
+  }
+
+  .about-gold-panel h2 {
+    color: #0a121d;
+  }
+
+  .stat-tile {
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    padding: 1.35rem 1.2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-height: 7.25rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .stat-tile:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-tile .stat-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .stat-tile .stat-value {
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.08;
+    word-break: break-word;
+  }
+
+  .stat-tile .stat-desc {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--charcoal-soft);
+    margin-top: 0.35rem;
+    line-height: 1.45;
+  }
+
+  /* Legacy: siatka bez odstępów (inne strony) */
   .stat-item {
     padding: 1.75rem 1.5rem;
     border-right: 1px solid var(--border);
@@ -546,6 +596,55 @@
     color: var(--slate);
     margin-top: 0.3rem;
     line-height: 1.4;
+  }
+
+  /* Sekcja technologii — czytelne bloki */
+  .tech-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .tech-group-card {
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    padding: 1.35rem 1.25rem 1.25rem;
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .tech-group-card:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tech-group-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--gold);
+    letter-spacing: -0.02em;
+  }
+
+  .tech-group-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .tech-group-list li {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--charcoal-soft);
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--gold-muted);
   }
 
   /* ── Service photo card ── */
@@ -710,5 +809,140 @@
     color: var(--slate);
     border-top: 1px solid var(--border);
     padding-top: 1rem;
+  }
+
+  /* ── Realizacje — lawendowe tło + karuzela ── */
+  .portfolio-showcase-section {
+    background: linear-gradient(180deg, #f8f5ff 0%, #ebe4f7 55%, #e8e0f4 100%);
+  }
+
+  .sklep-kroki-section {
+    background: linear-gradient(180deg, #fdfcff 0%, #f5f1fc 100%);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid rgba(124, 92, 219, 0.12);
+  }
+
+  .sklep-dlaczego-section {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .portfolio-showcase-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5b4bb0;
+  }
+
+  .portfolio-showcase-title {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 3.2vw, 2rem);
+    color: var(--charcoal);
+    line-height: 1.2;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+
+  .portfolio-showcase-underline {
+    display: block;
+    width: min(14rem, 55%);
+    height: 4px;
+    margin: 0.85rem auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #7c5cdb 0%, #7c5cdb 48%, #4b8def 48%, #4b8def 100%);
+  }
+
+  .portfolio-showcase-stage {
+    perspective: 1400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    min-height: clamp(220px, 38vw, 340px);
+    margin-top: 2rem;
+    padding-inline: clamp(0.25rem, 2vw, 1rem);
+  }
+
+  .portfolio-showcase-card-wrap {
+    flex: 0 0 auto;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease, filter 0.45s ease;
+    transform-style: preserve-3d;
+  }
+
+  .portfolio-showcase-card {
+    width: clamp(140px, 22vw, 220px);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(124, 92, 219, 0.12);
+  }
+
+  .portfolio-showcase-card--center {
+    width: clamp(200px, 34vw, 300px);
+    box-shadow: 0 20px 50px -12px rgb(91 75 176 / 0.35), var(--shadow-lg);
+    border-color: rgba(75, 141, 239, 0.25);
+  }
+
+  .portfolio-showcase-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 1.75rem;
+  }
+
+  .portfolio-showcase-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(124, 92, 219, 0.28);
+    transition: transform 0.25s ease, background 0.25s ease, width 0.25s ease;
+  }
+
+  .portfolio-showcase-dot--active {
+    background: linear-gradient(90deg, #7c5cdb, #4b8def);
+    width: 1.5rem;
+  }
+
+  .portfolio-showcase-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 0.85rem 2.25rem;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--white);
+    text-decoration: none;
+    background: linear-gradient(90deg, #7c5cdb 0%, #4b8def 100%);
+    box-shadow: 0 8px 24px -6px rgb(91 75 176 / 0.45);
+    transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  }
+
+  .portfolio-showcase-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -6px rgb(75 141 239 / 0.45);
+    opacity: 0.95;
+  }
+
+  @media (max-width: 639px) {
+    .portfolio-showcase-stage {
+      min-height: 200px;
+    }
+    .portfolio-showcase-card-wrap[data-slot="-2"],
+    .portfolio-showcase-card-wrap[data-slot="2"] {
+      display: none;
+    }
   }
 }
