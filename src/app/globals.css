@@ -811,16 +811,16 @@
     padding-top: 1rem;
   }
 
-  /* ── Realizacje — lawendowe tło + karuzela ── */
+  /* ── Realizacje — ciepłe tło + karuzela (navy / gold, spójnie z szablonem) ── */
   .portfolio-showcase-section {
-    background: linear-gradient(180deg, #f8f5ff 0%, #ebe4f7 55%, #e8e0f4 100%);
+    background: linear-gradient(180deg, var(--gold-muted) 0%, #fff8ec 52%, #fff3dc 100%);
   }
 
   .sklep-kroki-section {
-    background: linear-gradient(180deg, #fdfcff 0%, #f5f1fc 100%);
+    background: linear-gradient(180deg, #fffdfb 0%, var(--gold-muted) 100%);
     border-radius: var(--radius-xl);
     padding: clamp(1.75rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.5rem);
-    border: 1px solid rgba(124, 92, 219, 0.12);
+    border: 1px solid rgba(240, 165, 0, 0.14);
   }
 
   .sklep-dlaczego-section {
@@ -836,7 +836,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #5b4bb0;
+    color: var(--navy);
   }
 
   .portfolio-showcase-title {
@@ -855,7 +855,7 @@
     height: 4px;
     margin: 0.85rem auto 0;
     border-radius: 2px;
-    background: linear-gradient(90deg, #7c5cdb 0%, #7c5cdb 48%, #4b8def 48%, #4b8def 100%);
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-hover) 100%);
   }
 
   .portfolio-showcase-stage {
@@ -881,13 +881,13 @@
     overflow: hidden;
     background: var(--white);
     box-shadow: var(--shadow-lg);
-    border: 1px solid rgba(124, 92, 219, 0.12);
+    border: 1px solid rgba(240, 165, 0, 0.16);
   }
 
   .portfolio-showcase-card--center {
     width: clamp(200px, 34vw, 300px);
-    box-shadow: 0 20px 50px -12px rgb(91 75 176 / 0.35), var(--shadow-lg);
-    border-color: rgba(75, 141, 239, 0.25);
+    box-shadow: 0 20px 50px -12px rgba(240, 165, 0, 0.28), var(--shadow-lg);
+    border-color: rgba(240, 165, 0, 0.32);
   }
 
   .portfolio-showcase-dots {
@@ -904,12 +904,12 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    background: rgba(124, 92, 219, 0.28);
+    background: rgba(15, 31, 46, 0.18);
     transition: transform 0.25s ease, background 0.25s ease, width 0.25s ease;
   }
 
   .portfolio-showcase-dot--active {
-    background: linear-gradient(90deg, #7c5cdb, #4b8def);
+    background: linear-gradient(90deg, var(--gold), var(--gold-hover));
     width: 1.5rem;
   }
 
@@ -923,17 +923,17 @@
     font-family: var(--font-heading, 'Montserrat', sans-serif);
     font-weight: 700;
     font-size: 0.9375rem;
-    color: var(--white);
+    color: var(--navy);
     text-decoration: none;
-    background: linear-gradient(90deg, #7c5cdb 0%, #4b8def 100%);
-    box-shadow: 0 8px 24px -6px rgb(91 75 176 / 0.45);
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-hover) 100%);
+    box-shadow: 0 8px 24px -6px rgba(240, 165, 0, 0.42);
     transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
   }
 
   .portfolio-showcase-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px -6px rgb(75 141 239 / 0.45);
-    opacity: 0.95;
+    box-shadow: 0 12px 28px -6px rgba(212, 146, 0, 0.45);
+    opacity: 0.96;
   }
 
   @media (max-width: 639px) {

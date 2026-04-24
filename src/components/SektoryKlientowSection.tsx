@@ -34,8 +34,11 @@ const ICONS: Record<SectorIconName, LucideIcon> = {
   Stethoscope,
 };
 
-const PURPLE = "#7c5cdb";
-const PURPLE_SOFT = "#a78bfa";
+/** Spójnie z `ProblemyKlientowSection` / `globals.css` (navy + gold). */
+const GOLD = "var(--gold)";
+const GOLD_MUTED_BG = "rgba(240, 165, 0, 0.18)";
+const GOLD_TITLE = "var(--gold-light)";
+const NAVY = "var(--navy)";
 
 type Props = { locale: AppLocale };
 
@@ -47,9 +50,9 @@ export function SektoryKlientowSection({ locale }: Props) {
       className="sektory-klientow-section"
       aria-labelledby="sektory-klientow-heading"
       style={{
-        background: "#000000",
+        background: NAVY,
         paddingBlock: "clamp(3.5rem, 8vw, 6rem)",
-        borderTop: "1px solid rgba(255,255,255,0.06)",
+        borderTop: "1px solid rgba(240, 165, 0, 0.12)",
       }}
     >
       <div className="wp-section mx-auto max-w-content px-4 sm:px-6">
@@ -57,8 +60,8 @@ export function SektoryKlientowSection({ locale }: Props) {
           <span
             className="inline-block rounded-full px-4 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em]"
             style={{
-              background: "rgba(124, 92, 219, 0.22)",
-              color: PURPLE_SOFT,
+              background: GOLD_MUTED_BG,
+              color: GOLD,
               fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
             }}
           >
@@ -70,9 +73,9 @@ export function SektoryKlientowSection({ locale }: Props) {
             style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
           >
             {SEKTORY_KLIENT_SECTION.titleBefore}
-            <span style={{ color: PURPLE_SOFT }}>{SEKTORY_KLIENT_SECTION.titleAccent}</span>
+            <span style={{ color: GOLD_TITLE }}>{SEKTORY_KLIENT_SECTION.titleAccent}</span>
           </h2>
-          <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate-400 sm:text-base">{SEKTORY_KLIENT_SECTION.intro}</p>
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/70 sm:text-base">{SEKTORY_KLIENT_SECTION.intro}</p>
         </div>
 
         <ul className="mt-14 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 md:grid-cols-2 lg:grid-cols-3">
@@ -81,16 +84,17 @@ export function SektoryKlientowSection({ locale }: Props) {
             return (
               <li
                 key={sector.id}
-                className="sektor-card group border-b border-white/[0.08] pb-10 pt-2 md:min-h-[14rem] lg:min-h-[15.5rem]"
+                className="sektor-card group border-b border-[rgba(240,165,0,0.12)] pb-10 pt-2 md:min-h-[14rem] lg:min-h-[15.5rem]"
               >
                 <div className="relative mb-5 inline-flex" style={{ marginLeft: "0.35rem", marginTop: "0.35rem" }}>
                   <span
                     className="absolute -left-2 -top-2 h-11 w-11 rounded-sm transition-transform duration-300 group-hover:scale-105"
-                    style={{ background: PURPLE }}
+                    style={{ background: GOLD }}
                     aria-hidden
                   />
                   <span
-                    className="relative z-[1] flex h-12 w-12 items-center justify-center text-white"
+                    className="relative z-[1] flex h-12 w-12 items-center justify-center"
+                    style={{ color: NAVY }}
                     aria-hidden
                   >
                     <Icon size={26} strokeWidth={1.35} />
@@ -102,16 +106,16 @@ export function SektoryKlientowSection({ locale }: Props) {
                 >
                   {sector.title}
                 </h3>
-                <p className="mt-2.5 text-[0.875rem] leading-relaxed text-slate-300 sm:text-[0.9375rem]">{sector.description}</p>
+                <p className="mt-2.5 text-[0.875rem] leading-relaxed text-white/70 sm:text-[0.9375rem]">{sector.description}</p>
                 <Link
                   href={ctaHref}
-                  className="mt-5 inline-flex w-full items-center justify-between gap-3 text-sm font-semibold text-white/90 underline decoration-white/25 underline-offset-4 transition hover:decoration-[var(--gold)] hover:text-white"
+                  className="mt-5 inline-flex w-full items-center justify-between gap-3 text-sm font-semibold text-white/90 underline decoration-white/20 underline-offset-4 transition hover:decoration-[var(--gold)] hover:text-[var(--gold-light)]"
                   style={{ textDecorationThickness: "1px" }}
                 >
                   <span>{SEKTORY_KLIENT_SECTION.ctaLabel}</span>
                   <ArrowRight
                     size={18}
-                    className="shrink-0 text-white/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--gold)]"
+                    className="shrink-0 text-white/60 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--gold)]"
                     aria-hidden
                   />
                 </Link>
@@ -120,7 +124,7 @@ export function SektoryKlientowSection({ locale }: Props) {
           })}
         </ul>
 
-        <p className="mt-10 text-center text-sm text-slate-500">
+        <p className="mt-10 text-center text-sm text-white/50">
           Masz inną branżę?{" "}
           <Link href={ctaHref} className="font-semibold text-[var(--gold)] underline decoration-[var(--gold)]/40 underline-offset-2 hover:opacity-90">
             Napisz — dobierzemy architekturę

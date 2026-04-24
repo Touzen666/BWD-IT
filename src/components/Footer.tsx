@@ -8,7 +8,9 @@ import {
   FOOTER_COLUMN_USEFUL,
 } from "~/data/footer-columns";
 import { footerPageTitle, getUiMessages, type FooterPageTitleKey, type SiteMessages } from "~/messages/ui";
+import { CookieSettingsFooterButton } from "~/components/CookieSettingsFooterButton";
 import { SiteLogoLink } from "~/components/SiteLogoLink";
+import { getCookieConsentMessages } from "~/messages/cookie-consent";
 import type { AppLocale } from "~/i18n/config";
 import { withLocale } from "~/lib/locale-path";
 
@@ -60,6 +62,7 @@ function FooterNavColumn({
 export function Footer({ locale }: Props) {
   const year = new Date().getFullYear();
   const m = getUiMessages(locale);
+  const cookieLabels = getCookieConsentMessages(locale);
 
   const blogHighlights = FOOTER_BLOG_HIGHLIGHT_IDS.map((id) => NEWS.find((n) => n.id === id)).filter(
     (n): n is NonNullable<typeof n> => Boolean(n),
@@ -211,6 +214,9 @@ export function Footer({ locale }: Props) {
         >
           {m.footer.copyrightTemplate.replace("{year}", String(year))}
         </p>
+        <div className="mt-3 flex justify-center">
+          <CookieSettingsFooterButton label={cookieLabels.reopen} />
+        </div>
       </div>
     </footer>
   );

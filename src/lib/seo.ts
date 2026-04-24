@@ -17,11 +17,18 @@ function resolvePublicSiteUrl(): string {
 
 export const BASE_URL = resolvePublicSiteUrl();
 
-/** Logo w `public/` (nazwa pliku zgodna z repozytorium). */
+/** Logo z tekstem (nagłówek, JSON-LD) — `public/LOGO.png`. */
 export const SITE_LOGO_PATH = "/LOGO.png" as const;
+
+/** Ikona karty przeglądarki / apple-touch — sam znak bez tekstu — `public/favicon.png`. */
+export const SITE_FAVICON_PATH = "/favicon.png" as const;
 
 export function siteLogoAbsoluteUrl(): string {
   return `${BASE_URL}${SITE_LOGO_PATH}`;
+}
+
+export function siteFaviconAbsoluteUrl(): string {
+  return `${BASE_URL}${SITE_FAVICON_PATH}`;
 }
 
 export const SITE_NAME = "BARTOSZ WILK DEVELOPMENT";

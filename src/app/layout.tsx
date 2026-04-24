@@ -8,7 +8,7 @@ import {
   DEFAULT_TITLE,
   DEFAULT_DESCRIPTION,
   SITE_NAME,
-  SITE_LOGO_PATH,
+  SITE_FAVICON_PATH,
   KEYWORDS,
 } from "~/lib/seo";
 
@@ -62,8 +62,8 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: BASE_URL },
   icons: {
-    icon: [{ url: SITE_LOGO_PATH, type: "image/png" }],
-    apple: [{ url: SITE_LOGO_PATH, sizes: "180x180", type: "image/png" }],
+    icon: [{ url: SITE_FAVICON_PATH, type: "image/png" }],
+    apple: [{ url: SITE_FAVICON_PATH, sizes: "180x180", type: "image/png" }],
   },
 };
 

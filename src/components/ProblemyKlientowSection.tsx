@@ -3,10 +3,11 @@ import { PROBLEMY_KLIENT, PROBLEMY_KLIENT_SECTION } from "~/data/problemy-klient
 import type { AppLocale } from "~/i18n/config";
 import { withLocale } from "~/lib/locale-path";
 
-const PURPLE = "#9333ea";
-const PURPLE_SOFT = "#c4b5fd";
-const BLUE = "#3b82f6";
-const BLUE_SOFT = "#93c5fd";
+const GOLD = "var(--gold)";
+const GOLD_HEX = "#f0a500";
+const GOLD_MUTED = "rgba(240, 165, 0, 0.22)";
+const GOLD_SOFT = "#fcd34a";
+const NAVY = "var(--navy)";
 
 type Props = { locale: AppLocale };
 
@@ -15,7 +16,7 @@ function DashboardMock() {
     <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden>
       <div
         className="absolute -inset-4 rounded-3xl opacity-70 blur-2xl"
-        style={{ background: `radial-gradient(ellipse at center, ${PURPLE}55 0%, transparent 65%)` }}
+        style={{ background: `radial-gradient(ellipse at center, rgba(240,165,0,0.35) 0%, transparent 65%)` }}
       />
       <div
         className="relative rounded-3xl bg-white p-5 shadow-2xl sm:p-6"
@@ -27,8 +28,8 @@ function DashboardMock() {
               key={tab}
               className="rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm"
               style={{
-                background: i === 0 ? `${BLUE}18` : "transparent",
-                color: i === 0 ? BLUE : "#64748b",
+                background: i === 0 ? GOLD_MUTED : "transparent",
+                color: i === 0 ? GOLD_HEX : "#64748b",
               }}
             >
               {tab}
@@ -41,8 +42,8 @@ function DashboardMock() {
           <div
             className="relative h-36 flex-1 overflow-hidden rounded-xl sm:h-40"
             style={{
-              background: `linear-gradient(135deg, ${BLUE} 0%, #1d4ed8 100%)`,
-              boxShadow: `inset 0 0 40px ${BLUE_SOFT}33`,
+              background: `linear-gradient(135deg, ${GOLD_HEX} 0%, #c77f00 42%, #0f1f2e 100%)`,
+              boxShadow: `inset 0 0 40px rgba(255, 248, 225, 0.18)`,
             }}
           >
             <svg className="absolute inset-0 h-full w-full opacity-35" viewBox="0 0 200 120" preserveAspectRatio="none">
@@ -65,26 +66,28 @@ function DashboardMock() {
         <div className="mt-4 rounded-lg border border-slate-100 bg-slate-50/80 p-3">
           <p className="text-xs font-semibold text-slate-600">Twoje saldo</p>
           <p className="mt-0.5 font-mono text-lg font-bold text-slate-900">$128,320</p>
-          <p className="mt-1 text-[0.65rem] text-emerald-600">▲ 23.12% · USD · Aktywna</p>
+          <p className="mt-1 text-[0.65rem]" style={{ color: GOLD_HEX }}>
+            ▲ 23.12% · USD · Aktywna
+          </p>
         </div>
 
         <div className="relative mt-5 rounded-xl border border-slate-100 bg-white p-3">
           <p className="text-xs font-bold text-slate-700">Przepływ</p>
           <svg viewBox="0 0 280 90" className="mt-2 h-20 w-full" role="presentation">
             <defs>
-              <linearGradient id="problemy-chart-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={BLUE} stopOpacity="0.25" />
-                <stop offset="100%" stopColor={BLUE} stopOpacity="0" />
+              <linearGradient id="problemy-chart-fill-gold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={GOLD_HEX} stopOpacity="0.28" />
+                <stop offset="100%" stopColor={GOLD_HEX} stopOpacity="0" />
               </linearGradient>
             </defs>
             <path
               d="M0,70 L40,55 L80,62 L120,25 L160,40 L200,30 L240,45 L280,20 L280,90 L0,90 Z"
-              fill="url(#problemy-chart-fill)"
+              fill="url(#problemy-chart-fill-gold)"
             />
             <polyline
               points="0,70 40,55 80,62 120,25 160,40 200,30 240,45 280,20"
               fill="none"
-              stroke={BLUE}
+              stroke={GOLD_HEX}
               strokeWidth="2.5"
               strokeLinejoin="round"
             />
@@ -107,18 +110,20 @@ function DashboardMock() {
         <button
           type="button"
           tabIndex={-1}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold text-white sm:w-auto sm:px-6"
-          style={{ background: BLUE }}
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold sm:w-auto sm:px-6"
+          style={{ background: GOLD, color: NAVY }}
         >
           <span className="text-lg leading-none">+</span> Dodaj kartę
         </button>
       </div>
 
       <div
-        className="absolute -right-1 top-1/3 z-[2] hidden translate-x-1/4 rounded-full px-4 py-3 text-center text-xs font-bold text-white shadow-lg sm:block sm:text-sm"
+        className="absolute -right-1 top-1/3 z-[2] hidden translate-x-1/4 rounded-full px-4 py-3 text-center text-xs font-bold shadow-lg sm:block sm:text-sm"
         style={{
-          background: PURPLE,
-          boxShadow: `0 8px 24px ${PURPLE}66`,
+          background: GOLD,
+          color: NAVY,
+          boxShadow: `0 8px 24px rgba(240, 165, 0, 0.45)`,
+          fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
         }}
       >
         Nasze
@@ -146,9 +151,10 @@ export function ProblemyKlientowSection({ locale }: Props) {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="order-2 lg:order-1">
             <span
-              className="inline-block rounded-full px-4 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white"
+              className="inline-block rounded-full px-4 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em]"
               style={{
-                background: PURPLE,
+                background: GOLD,
+                color: NAVY,
                 fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
               }}
             >
@@ -160,7 +166,7 @@ export function ProblemyKlientowSection({ locale }: Props) {
               style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
             >
               {PROBLEMY_KLIENT_SECTION.titleBefore}
-              <span style={{ color: PURPLE_SOFT }}>{PROBLEMY_KLIENT_SECTION.titleAccent}</span>
+              <span style={{ color: GOLD_SOFT }}>{PROBLEMY_KLIENT_SECTION.titleAccent}</span>
               {PROBLEMY_KLIENT_SECTION.titleAfter}
             </h2>
 
@@ -171,7 +177,7 @@ export function ProblemyKlientowSection({ locale }: Props) {
                     className="text-lg font-bold sm:text-xl"
                     style={{
                       fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
-                      color: p.accentTitle ? PURPLE_SOFT : "#ffffff",
+                      color: p.accentTitle ? GOLD_SOFT : "#ffffff",
                     }}
                   >
                     {p.title}
@@ -185,7 +191,7 @@ export function ProblemyKlientowSection({ locale }: Props) {
               <Link
                 href={ctaHref}
                 className="inline-flex items-center justify-center rounded-full border-2 px-7 py-3 text-sm font-bold text-white transition hover:bg-white/5"
-                style={{ borderColor: PURPLE, color: "#fff" }}
+                style={{ borderColor: GOLD, color: "#fff" }}
               >
                 {PROBLEMY_KLIENT_SECTION.ctaLabel}
               </Link>
@@ -195,8 +201,13 @@ export function ProblemyKlientowSection({ locale }: Props) {
           <div className="order-1 lg:order-2">
             <DashboardMock />
             <div
-              className="mx-auto mt-5 max-w-[12rem] rounded-full px-4 py-2.5 text-center text-xs font-bold text-white shadow-lg sm:hidden"
-              style={{ background: PURPLE }}
+              className="mx-auto mt-5 max-w-[12rem] rounded-full px-4 py-2.5 text-center text-xs font-bold shadow-lg sm:hidden"
+              style={{
+                background: GOLD,
+                color: NAVY,
+                fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
+                boxShadow: `0 8px 24px rgba(240, 165, 0, 0.4)`,
+              }}
               aria-hidden
             >
               Nasze rozwiązanie

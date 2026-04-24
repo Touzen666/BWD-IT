@@ -61,12 +61,12 @@ export function PortfolioGallery({ projects }: Props) {
             width: "2.5rem",
             height: "2.5rem",
             borderRadius: "var(--radius-full)",
-            border: "1px solid rgba(124, 92, 219, 0.25)",
+            border: "1px solid rgba(240, 165, 0, 0.28)",
             background: "var(--white)",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            color: "#5b4bb0",
+            color: "var(--navy)",
             boxShadow: "var(--shadow-md)",
           }}
         >
@@ -86,12 +86,12 @@ export function PortfolioGallery({ projects }: Props) {
             width: "2.5rem",
             height: "2.5rem",
             borderRadius: "var(--radius-full)",
-            border: "1px solid rgba(124, 92, 219, 0.25)",
+            border: "1px solid rgba(240, 165, 0, 0.28)",
             background: "var(--white)",
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            color: "#5b4bb0",
+            color: "var(--navy)",
             boxShadow: "var(--shadow-md)",
           }}
         >
@@ -125,7 +125,7 @@ export function PortfolioGallery({ projects }: Props) {
                   className={`portfolio-showcase-card ${isCenter ? "portfolio-showcase-card--center" : ""}`}
                   aria-current={isCenter ? "true" : undefined}
                 >
-                  <div style={{ position: "relative", aspectRatio: "4 / 5", background: "#e8e4f2" }}>
+                  <div style={{ position: "relative", aspectRatio: "4 / 5", background: "var(--gold-muted)" }}>
                     <Image
                       src={project.image_url}
                       alt={isCenter ? `Zrzut realizacji: ${project.title}` : ""}
@@ -176,8 +176,8 @@ export function PortfolioGallery({ projects }: Props) {
                           position: "absolute",
                           top: "0.5rem",
                           right: "0.5rem",
-                          background: "rgba(255,255,255,0.92)",
-                          color: "#5b4bb0",
+                          background: "rgba(255,255,255,0.94)",
+                          color: "var(--navy)",
                           fontSize: "0.625rem",
                           fontWeight: 700,
                           letterSpacing: "0.04em",

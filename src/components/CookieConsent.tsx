@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { useLocale } from "~/components/LocaleProvider";
 import { getCookieConsentMessages } from "~/messages/cookie-consent";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "~/lib/cookie-consent-events";
 import { readStoredConsent, writeStoredConsent } from "~/lib/cookie-consent-storage";
 import { syncScriptsWithConsent } from "~/lib/apply-tracking-consent";
 import { getFbPixelId, getGtmId } from "~/lib/tracking-env";
@@ -18,7 +19,6 @@ export function CookieConsent() {
   const [customOpen, setCustomOpen] = useState(false);
   const [analytics, setAnalytics] = useState(true);
   const [marketing, setMarketing] = useState(true);
-  const [showReopen, setShowReopen] = useState(false);
 
   const applyAndPersist = useCallback((a: boolean, m: boolean) => {
     writeStoredConsent({ analytics: a, marketing: m });
@@ -30,7 +30,6 @@ export function CookieConsent() {
     });
     setBannerOpen(false);
     setCustomOpen(false);
-    setShowReopen(true);
   }, []);
 
   useEffect(() => {
@@ -46,43 +45,30 @@ export function CookieConsent() {
       setAnalytics(stored.analytics);
       setMarketing(stored.marketing);
       setBannerOpen(false);
-      setShowReopen(true);
     } else {
       setAnalytics(true);
       setMarketing(true);
       setBannerOpen(true);
-      setShowReopen(false);
     }
   }, []);
 
-  const openSettings = () => {
+  const openSettings = useCallback(() => {
     const stored = readStoredConsent();
     setAnalytics(stored?.analytics ?? true);
     setMarketing(stored?.marketing ?? true);
     setCustomOpen(false);
     setBannerOpen(true);
-  };
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
+  }, [openSettings]);
 
   if (!mounted) return null;
 
   return (
     <>
-      {showReopen && !bannerOpen && (
-        <button
-          type="button"
-          onClick={openSettings}
-          className="fixed bottom-5 left-4 z-[60] max-w-[min(100vw-2rem,14rem)] rounded-full border px-4 py-2 text-left text-xs font-semibold shadow-lg transition hover:opacity-95"
-          style={{
-            background: "var(--navy)",
-            color: "rgba(255,255,255,0.92)",
-            borderColor: "rgba(240,165,0,0.35)",
-            fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
-          }}
-        >
-          {t.reopen}
-        </button>
-      )}
-
       {bannerOpen && (
         <div
           className="fixed inset-x-0 bottom-0 z-[70] flex justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"

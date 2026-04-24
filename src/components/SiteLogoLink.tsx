@@ -14,24 +14,20 @@ type Props = {
 export function SiteLogoLink({ context, locale }: Props) {
   const box =
     context === "header"
-      ? "relative h-12 w-[min(100%,260px)] sm:h-14 sm:w-[min(100%,300px)] md:h-[3.75rem] md:w-[min(100%,340px)]"
+      ? "relative inline-block h-[4.25rem] w-44 shrink-0 sm:h-20 sm:w-52 md:h-[5.25rem] md:w-60 lg:h-[5.75rem] lg:w-[15.5rem]"
       : "relative h-14 w-[min(100%,280px)] sm:h-16 sm:w-[min(100%,320px)] md:h-[4.25rem] md:w-[min(100%,380px)]";
 
   const ariaHome = `${SITE_NAME}${getUiMessages(locale).logoHome}`;
 
   return (
-    <Link href={withLocale(locale, "/")} className={`${box} inline-block shrink-0`} aria-label={ariaHome}>
+    <Link href={withLocale(locale, "/")} className={`${box}`} aria-label={ariaHome}>
       <Image
         src={SITE_LOGO_PATH}
         alt=""
         fill
         priority={context === "header"}
         className="object-contain object-left"
-        sizes={
-          context === "header"
-            ? "(max-width: 640px) 260px, (max-width: 1024px) 300px, 340px"
-            : "(max-width: 640px) 280px, (max-width: 1024px) 320px, 380px"
-        }
+        sizes={context === "header" ? "(max-width: 768px) 176px, 248px" : "(max-width: 640px) 280px, (max-width: 1024px) 320px, 380px"}
       />
     </Link>
   );
