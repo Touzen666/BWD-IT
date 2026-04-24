@@ -108,7 +108,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tech: "Next.js, API płatności, webhooki",
     industry: "E-commerce",
     period: "IV kw. 2024",
-    image_url: "https://images.unsplash.com/photo-1556740752-90d374d369f1?w=900&q=80&auto=format&fit=crop",
+    image_url: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&q=80&auto=format&fit=crop",
   },
   {
     id: "integracje-erp",
@@ -130,6 +130,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     tech: "Next.js, routing językowy",
     industry: "B2B / export",
     period: "2025",
-    image_url: "https://images.unsplash.com/photo-1526304760382-fcb93c2e474a?w=900&q=80&auto=format&fit=crop",
+    image_url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&q=80&auto=format&fit=crop",
   },
 ];

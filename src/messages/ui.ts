@@ -12,6 +12,8 @@ export type NavMessages = {
   caseStudies: string;
   knowledgeBase: string;
   glossary: string;
+  /** Etykieta przycisku rozwijanego z linkami do bazy, case studies i słownika */
+  readMoreMenu: string;
   about: string;
   contact: string;
   consultation: string;
@@ -77,7 +79,8 @@ const pl: SiteMessages = {
     blog: "Blog",
     caseStudies: "Case studies",
     knowledgeBase: "Baza wiedzy",
-    glossary: "Co to jest?",
+    glossary: "Słownik trudnych pojęć",
+    readMoreMenu: "Czytaj więcej",
     about: "O nas",
     contact: "Kontakt",
     consultation: "Bezpłatna konsultacja",
@@ -139,7 +142,7 @@ const pl: SiteMessages = {
         description: "Opisy projektów z metadanymi: zakres, technologie, branża — w formie anonimizowanej.",
       },
       glossary: {
-        title: "Słownik pojęć",
+        title: "Słownik trudnych pojęć",
         description: "Skrótowe definicje z IT, SEO i hostingu — dla osób nietechnicznych planujących serwis.",
       },
       services: {
@@ -177,6 +180,7 @@ const uk: SiteMessages = {
     caseStudies: "Кейси",
     knowledgeBase: "База знань",
     glossary: "Що це таке?",
+    readMoreMenu: "Дізнатися більше",
     about: "Про нас",
     contact: "Контакти",
     consultation: "Безкоштовна консультація",
@@ -275,6 +279,7 @@ const en: SiteMessages = {
     caseStudies: "Case studies",
     knowledgeBase: "Knowledge base",
     glossary: "Glossary",
+    readMoreMenu: "Read more",
     about: "About",
     contact: "Contact",
     consultation: "Free consultation",
@@ -373,6 +378,7 @@ const de: SiteMessages = {
     caseStudies: "Case Studies",
     knowledgeBase: "Wissensdatenbank",
     glossary: "Was ist das?",
+    readMoreMenu: "Mehr lesen",
     about: "Über uns",
     contact: "Kontakt",
     consultation: "Kostenlose Beratung",

@@ -1,23 +1,15 @@
 "use client";
 
-import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { LOCALES, type AppLocale } from "~/i18n/config";
 import { getUiMessages } from "~/messages/ui";
 
-/**
- * Flagi SVG skopiowane z `SCM/app/public/flags` (pl, ua, us, de).
- * Wyświetlane przez `<img src="/flags/...">` — natywny `<select>` nie renderuje SVG w opcjach.
- */
-const LOCALE_DISPLAY: Record<
-  AppLocale,
-  { flagFile: "pl" | "ua" | "us" | "de"; region: string; lang: string }
-> = {
-  pl: { flagFile: "pl", region: "PL", lang: "PL" },
-  uk: { flagFile: "ua", region: "UA", lang: "UA" },
-  en: { flagFile: "us", region: "US", lang: "EN" },
-  de: { flagFile: "de", region: "DE", lang: "DE" },
+/** Flagi SVG z `public/flags/` — zwykły `<img>` (bez `next/image`), żeby uniknąć rozjazdu hydratacji w `<button>`. */
+const LOCALE_DISPLAY: Record<AppLocale, { flagFile: "pl" | "ua" | "us" | "de"; label: string }> = {
+  pl: { flagFile: "pl", label: "PL" },
+  uk: { flagFile: "ua", label: "UA" },
+  en: { flagFile: "us", label: "US" },
+  de: { flagFile: "de", label: "DE" },
 };
 
 function swapLocaleInPath(pathname: string, next: AppLocale): string {
@@ -56,36 +48,27 @@ function LocaleRow({
   const m = LOCALE_DISPLAY[locale];
   const w = compact ? 18 : 22;
   const h = compact ? 12 : 14;
-  const regionMuted =
+  const rowClass =
     tone === "inverse"
       ? compact
-        ? "text-[0.6rem] font-medium tracking-wide text-[var(--navy)]/75"
-        : "text-[0.65rem] font-medium tracking-wide text-[var(--navy)]/75"
+        ? "inline-flex min-w-0 items-center gap-2 leading-none text-xs font-bold text-[var(--navy)]"
+        : "inline-flex min-w-0 items-center gap-2 leading-none text-sm font-bold text-[var(--navy)]"
       : compact
-        ? "text-[0.6rem] font-medium tracking-wide text-[var(--charcoal-soft)]/80"
-        : "text-[0.65rem] font-medium tracking-wide text-[var(--charcoal-soft)]/80";
-  const langStrong =
-    tone === "inverse"
-      ? compact
-        ? "text-xs font-bold text-[var(--navy)]"
-        : "text-sm font-bold text-[var(--navy)]"
-      : compact
-        ? "text-xs font-bold text-[var(--charcoal)]"
-        : "text-sm font-bold text-[var(--charcoal)]";
+        ? "inline-flex min-w-0 items-center gap-2 leading-none text-xs font-bold text-[var(--charcoal)]"
+        : "inline-flex min-w-0 items-center gap-2 leading-none text-sm font-bold text-[var(--charcoal)]";
   return (
-    <span className="flex min-w-0 items-center gap-2">
-      <Image
+    <span className={rowClass} translate="no">
+      {/* eslint-disable-next-line @next/next/no-img-element -- małe lokalne SVG; next/image dodaje span i psuje hydratację w przycisku */}
+      <img
         src={`/flags/${m.flagFile}.svg`}
         alt=""
         width={w}
         height={h}
-        unoptimized
+        decoding="async"
+        role="presentation"
         className="shrink-0 rounded-[2px] border border-black/10 object-cover shadow-sm"
       />
-      <span className="flex min-w-0 items-baseline gap-1 leading-none">
-        <span className={regionMuted}>{m.region}</span>
-        <span className={langStrong}>{m.lang}</span>
-      </span>
+      <span className="tabular-nums">{m.label}</span>
     </span>
   );
 }
@@ -97,7 +80,6 @@ type LocaleSwitcherProps = {
 };
 
 export function LocaleSwitcher({ currentLocale, compact }: LocaleSwitcherProps) {
-  const pathname = usePathname() || `/${currentLocale}`;
   const t = getUiMessages(currentLocale).languageMenu;
   const triggerId = useId();
   const listId = useId();
@@ -123,11 +105,11 @@ export function LocaleSwitcher({ currentLocale, compact }: LocaleSwitcherProps) 
   }, [open]);
 
   const triggerClass = compact
-    ? "flex w-full min-w-[7.5rem] cursor-pointer items-center justify-between gap-1 rounded-[var(--radius-md)] border bg-[var(--white)] px-2 py-1 text-left outline-none transition-[border-color,box-shadow] hover:border-[var(--gold)] focus-visible:ring-2 focus-visible:ring-[var(--gold)]/30"
-    : "flex w-full min-w-[8.5rem] cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-md)] border bg-[var(--white)] px-2.5 py-1.5 text-left outline-none transition-[border-color,box-shadow] hover:border-[var(--gold)] focus-visible:ring-2 focus-visible:ring-[var(--gold)]/30";
+    ? "flex w-full min-w-[7.5rem] cursor-pointer items-center justify-between gap-1 rounded-[var(--radius-md)] border bg-[var(--white)] px-2 py-1 text-left outline-none transition-[border-color,box-shadow] hover:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/30"
+    : "flex w-full min-w-[8.5rem] cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-md)] border bg-[var(--white)] px-2.5 py-1.5 text-left outline-none transition-[border-color,box-shadow] hover:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/30";
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
+    <div ref={rootRef} className="notranslate relative shrink-0" translate="no">
       <button
         type="button"
         id={triggerId}
@@ -150,6 +132,7 @@ export function LocaleSwitcher({ currentLocale, compact }: LocaleSwitcherProps) 
           id={listId}
           role="listbox"
           aria-labelledby={triggerId}
+          translate="no"
           className="absolute right-0 z-[100] mt-1 min-w-full overflow-hidden rounded-[var(--radius-md)] border bg-[var(--white)] py-1 shadow-lg"
           style={{ borderColor: "var(--border)", boxShadow: "var(--shadow-lg)" }}
         >
@@ -161,7 +144,7 @@ export function LocaleSwitcher({ currentLocale, compact }: LocaleSwitcherProps) 
                 type="button"
                 role="option"
                 aria-selected={selected}
-                className={`flex w-full items-center justify-start gap-2 px-3 py-2 text-left transition-colors ${
+                className={`flex w-full items-center justify-start gap-2 px-3 py-2 text-left outline-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/25 ${
                   selected
                     ? "bg-[var(--gold)] text-[var(--navy)]"
                     : "text-[var(--charcoal)] hover:bg-[var(--offwhite-warm)]"
@@ -169,7 +152,7 @@ export function LocaleSwitcher({ currentLocale, compact }: LocaleSwitcherProps) 
                 style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
                 onClick={() => {
                   setOpen(false);
-                  const href = swapLocaleInPath(pathname, loc);
+                  const href = swapLocaleInPath(window.location.pathname, loc);
                   window.location.assign(href);
                 }}
               >

@@ -4,10 +4,6 @@ const config = {
   poweredByHeader: false,
   compress: true,
 
-  experimental: {
-    optimizePackageImports: ["lucide-react"],
-  },
-
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
@@ -19,6 +15,21 @@ const config = {
   },
 
   async headers() {
+    const securityHeaders = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      {
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=()",
+      },
+    ];
+
+    // W dev bez immutable na /_next/static — po HMR inaczej 404 na chunkach i MODULE_NOT_FOUND.
+    if (process.env.NODE_ENV !== "production") {
+      return [{ source: "/(.*)", headers: securityHeaders }];
+    }
+
     return [
       {
         source: "/_next/static/(.*)",
@@ -40,15 +51,7 @@ const config = {
       },
       {
         source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
+        headers: securityHeaders,
       },
     ];
   },

@@ -15,7 +15,7 @@ const PATH = "/co-to-jest";
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const locale = params.locale as AppLocale;
   return {
-    title: "Co to jest? — słownik pojęć",
+    title: "Słownik trudnych pojęć",
     description: `Krótki słownik pojęć ze stron www, e-commerce i SEO technicznego. ${SITE_NAME}.`,
     alternates: {
       canonical: canonicalLocale(locale, PATH),
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       locale: OG_LOCALE[locale],
       url: canonicalLocale(locale, PATH),
-      title: `Co to jest? — słownik pojęć | ${SITE_NAME}`,
+      title: `Słownik trudnych pojęć | ${SITE_NAME}`,
       description: "Pojęcia z branży: Next.js, hosting, API, SEO techniczne i więcej.",
     },
   };

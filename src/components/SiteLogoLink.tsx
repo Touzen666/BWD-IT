@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SITE_LOGO_PATH, SITE_NAME } from "~/lib/seo";
 import { getUiMessages } from "~/messages/ui";
@@ -14,20 +13,21 @@ type Props = {
 export function SiteLogoLink({ context, locale }: Props) {
   const box =
     context === "header"
-      ? "relative inline-block h-[4.25rem] w-44 shrink-0 sm:h-20 sm:w-52 md:h-[5.25rem] md:w-60 lg:h-[5.75rem] lg:w-[15.5rem]"
-      : "relative h-14 w-[min(100%,280px)] sm:h-16 sm:w-[min(100%,320px)] md:h-[4.25rem] md:w-[min(100%,380px)]";
+      ? "relative inline-block h-[5.1rem] w-[13.2rem] shrink-0 overflow-hidden sm:h-24 sm:w-[15.6rem] md:h-[6.3rem] md:w-72 lg:h-[6.9rem] lg:w-[18.6rem]"
+      : "relative inline-block h-14 w-[min(100%,280px)] overflow-hidden sm:h-16 sm:w-[min(100%,320px)] md:h-[4.25rem] md:w-[min(100%,380px)]";
 
   const ariaHome = `${SITE_NAME}${getUiMessages(locale).logoHome}`;
 
   return (
-    <Link href={withLocale(locale, "/")} className={`${box}`} aria-label={ariaHome}>
-      <Image
+    <Link href={withLocale(locale, "/")} className={box} aria-label={ariaHome}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- next/image+fill rozjechał hydratację (wrapper span); logo z public/ */}
+      <img
         src={SITE_LOGO_PATH}
         alt=""
-        fill
-        priority={context === "header"}
-        className="object-contain object-left"
-        sizes={context === "header" ? "(max-width: 768px) 176px, 248px" : "(max-width: 640px) 280px, (max-width: 1024px) 320px, 380px"}
+        className="block h-full w-full object-contain object-left"
+        loading={context === "header" ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={context === "header" ? "high" : undefined}
       />
     </Link>
   );

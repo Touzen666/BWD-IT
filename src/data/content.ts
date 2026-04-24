@@ -499,7 +499,7 @@ export const NEWS: NewsItem[] = [
       "Inwestycja w profesjonalną stronę internetową to jeden z filarów sukcesu firmy działającej w Rzeszowie i okolicach. Warto dbać o spójny wizerunek marki, regularne aktualizacje (bezpieczeństwo, treści, oferta) oraz świadomie wybrać partnera technologicznego — tak, aby witryna nie tylko wyglądała dobrze, ale przynosiła mierzalny zwrot: więcej zapytań, lepsza widoczność w Google i mniej utraconych szans na starcie.",
     ].join("\n"),
     date: "2026-04-24",
-    image_url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f290?w=800&q=80&auto=format&fit=crop",
+    image_url: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800&q=80&auto=format&fit=crop",
   },
   {
     id: "nextjs-15-praktyka",
