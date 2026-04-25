@@ -60,7 +60,7 @@ function StepBody({ stepId }: { stepId: string }) {
             kuriera i pozostałe integracje z briefu.
           </p>
           <p>
-            Na stagingu testujesz koszyk, zamówienia i panel — zbieramy uwagi w uzgodnionych rundach poprawek, aż do
+            Na stagingu testujesz koszyk, zamówienia i panel — zbieramy uwagi w uzgodnionych sprintach (2-3 tygodniowych), aż do
             akceptacji przed publikacją.
           </p>
         </div>

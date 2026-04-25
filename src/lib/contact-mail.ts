@@ -41,7 +41,7 @@ export async function sendContactFormEmail(input: {
   const port = parseInt(process.env.SMTP_PORT || "587", 10);
   const secure = process.env.SMTP_SECURE === "true" || port === 465;
   const fromAddress = (process.env.EMAIL_FROM_ADDRESS || user).trim();
-  const fromName = (process.env.EMAIL_FROM_NAME || "BARTOSZ WILK DEVELOPMENT").trim();
+  const fromName = (process.env.EMAIL_FROM_NAME || "WILK DEVELOPMENT").trim();
   const to = getContactInboxEmail();
   const topic = SUBJECT_LABELS[input.subject];
   const mailSubject = `[Kontakt WWW] ${topic} — ${input.name}`;

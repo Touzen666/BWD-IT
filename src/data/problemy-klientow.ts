@@ -1,4 +1,4 @@
-/** Sekcja „problemy klientów” — inspiracja układem iFila, treści pod BWD. */
+/** Sekcja „problemy klientów” — treści pod WILK DEVELOPMENT. */
 
 export type ProblemItem = {
   id: string;

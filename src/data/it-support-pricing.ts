@@ -19,6 +19,17 @@ export const IT_SUPPORT_PRICING = {
   title: "Support IT dla firm",
   intro:
     "Abonamentowe pakiety wsparcia: reakcja na zgłoszenia, limity urządzeń i pomoc zdalna (wg pakietu). Ceny netto — ostateczna oferta po rozmowie i inwentaryzacji.",
+  explanationTitle: "Czym jest Support IT?",
+  explanation:
+    "Support IT to stała opieka techniczna nad komputerami, kontami, pocztą, oprogramowaniem i bieżącymi problemami pracowników. Klient płaci za gotowość do reakcji, diagnozę, zdalną pomoc, ustalony limit godzin oraz uporządkowany proces zgłoszeń — nie tylko za jednorazową naprawę.",
+  paidForTitle: "Za co płacisz w abonamencie?",
+  paidFor: [
+    "czas reakcji na zgłoszenia i priorytet w kolejce",
+    "zdalną diagnozę oraz usuwanie typowych problemów z komputerem, pocztą i aplikacjami",
+    "limit obsługiwanych urządzeń oraz miesięczny limit godzin wsparcia",
+    "doradztwo przy zakupie sprzętu, konfiguracji kont i podstawowych narzędzi firmowych",
+    "mniejszy chaos po stronie firmy: jeden kontakt, historia zgłoszeń i przewidywalny koszt",
+  ],
   monthlyLabel: "Pakiet miesięczny",
   yearlyLabel: "Pakiet roczny",
   priceHintMonthly: "netto / miesiąc",

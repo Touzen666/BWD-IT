@@ -54,13 +54,13 @@ export function BlogPostCard({ item, locale, readMoreLabel, categoryLabel, layou
   return (
     <Link
       href={href}
-      className="wp-card group grid overflow-hidden text-inherit no-underline transition-shadow hover:shadow-md md:grid-cols-[minmax(0,240px)_1fr]"
+      className="wp-card group flex flex-col overflow-hidden text-inherit no-underline transition-shadow hover:shadow-md md:flex-row"
       style={{ color: "inherit", boxShadow: "var(--shadow-sm)" }}
     >
-      <div className="relative aspect-[16/10] min-h-[10rem] md:min-h-[11rem]">
-        <Image src={item.image_url} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-[1.02]" sizes="(max-width:768px) 100vw, 240px" />
+      <div className="relative aspect-[16/10] min-h-[10rem] w-full shrink-0 overflow-hidden md:min-h-0 md:w-64">
+        <Image src={item.image_url} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-[1.02]" sizes="(max-width:768px) 100vw, 256px" />
       </div>
-      <article className="flex flex-col p-5 sm:p-6 md:py-6 md:pr-7">
+      <article className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 md:py-6 md:pr-7">
         <div className="flex flex-wrap items-center gap-2">
           {categoryLabel ? (
             <span className="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--charcoal)]">{categoryLabel}</span>

@@ -31,8 +31,8 @@ export function siteFaviconAbsoluteUrl(): string {
   return `${BASE_URL}${SITE_FAVICON_PATH}`;
 }
 
-export const SITE_NAME = "BARTOSZ WILK DEVELOPMENT";
-export const DEFAULT_TITLE = "BARTOSZ WILK DEVELOPMENT — Strony internetowe i aplikacje webowe";
+export const SITE_NAME = "WILK DEVELOPMENT";
+export const DEFAULT_TITLE = "WILK DEVELOPMENT — Strony internetowe i aplikacje webowe";
 export const DEFAULT_DESCRIPTION =
   "Projektujemy i wdrażamy nowoczesne strony WWW, sklepy online oraz aplikacje webowe. SEO techniczne, pozycjonowanie oraz wizytówka Google (Google Business Profile). Szybka komunikacja, przejrzysty proces i wsparcie po starcie.";
 
@@ -43,8 +43,8 @@ export const KEYWORDS = [
   "Next.js",
   "React",
   "aplikacje webowe",
-  "Bartosz Wilk Development",
-  "BARTOSZ WILK DEVELOPMENT",
+  "Wilk Development",
+  "WILK DEVELOPMENT",
   "wdrożenia IT",
   "SEO",
   "pozycjonowanie stron",

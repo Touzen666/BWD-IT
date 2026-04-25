@@ -1,5 +1,5 @@
 /**
- * Branże / sektory — sekcja marketingowa (inspiracja układem iFila, treści pod BARTOSZ WILK DEVELOPMENT).
+ * Branże / sektory — sekcja marketingowa pod WILK DEVELOPMENT.
  */
 export type SectorIconName =
   | "ShoppingCart"

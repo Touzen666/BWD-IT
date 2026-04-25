@@ -70,7 +70,8 @@ export default function CennikSklepPage({ params }: PageProps) {
             Cennik <span style={{ color: "var(--gold)" }}>wykonania sklepu internetowego</span>
           </h1>
           <p style={{ marginTop: "1rem", color: "var(--slate)", lineHeight: 1.75 }}>
-            Orientacyjne pakiety dla typowego sklepu WooCommerce / WordPress lub równoważnego stacku uzgodnionego w briefie.
+            Orientacyjne pakiety dla sklepu opartego o autorski system React + Next.js oraz autorski CMS, który ogranicza
+            koszty utrzymania względem typowego WordPressa. WooCommerce wdrażamy tylko wtedy, gdy wynika to z briefu.
             Ostateczna wycena zależy od liczby produktów, integracji (kurier, ERP, płatności) i designu.
           </p>
         </header>

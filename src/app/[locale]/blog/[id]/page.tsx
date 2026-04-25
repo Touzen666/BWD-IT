@@ -102,6 +102,34 @@ export default function BlogPostPage({ params }: Props) {
             );
           })}
         </div>
+        {item.sources && item.sources.length > 0 ? (
+          <aside
+            className="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--offwhite-warm)] p-5 sm:p-6"
+            aria-label="Źródła i dokumentacja"
+          >
+            <h2
+              className="text-base font-extrabold text-[var(--charcoal)]"
+              style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
+            >
+              Źródła i dokumentacja
+            </h2>
+            <ul className="mt-3 grid list-none gap-2 p-0" style={{ marginBottom: 0 }}>
+              {item.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-start gap-2 text-sm font-semibold text-[var(--gold-hover)] underline decoration-[var(--gold)]/40 underline-offset-4 hover:text-[var(--navy)]"
+                  >
+                    <span aria-hidden>↗</span>
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        ) : null}
         <p style={{ marginTop: "2.5rem" }}>
           <Link href={withLocale(locale, "/blog")} className="wp-btn-secondary">
             ← {b.backToBlog}

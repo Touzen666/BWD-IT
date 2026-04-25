@@ -24,6 +24,7 @@ export interface NewsItem {
   /** Gdy brak — sekcja „Polecane” bierze 3 najnowsze wpisy. */
   featured?: boolean;
   category?: BlogPostCategory;
+  sources?: { label: string; url: string }[];
 }
 
 export const HERO_IMAGES = {
@@ -60,7 +61,7 @@ export const OFFER = {
 } as const;
 
 export const ABOUT_INTRO =
-  "BARTOSZ WILK DEVELOPMENT to zespół skupiony na tworzeniu stron internetowych i aplikacji webowych dla firm, które chcą wyglądać profesjonalnie online i mieć technologię „pod kontrolą”. Łączymy estetykę z wydajnością: czytelna architektura informacji, szybkie ładowanie i przemyślany UX. Pracujemy iteracyjnie — od prototypu po produkcję — z jednym stałym kontaktem po stronie zespołu. Posiadamy własne komponenty, które można osadzić na dowolnej stronie WWW, oraz własny system CMS — w podobnym duchu co WordPress czy Squarespace: wygodna edycja treści i szablonów przy pełnej kontroli nad wdrożeniem.";
+  "WILK DEVELOPMENT to zespół skupiony na tworzeniu stron internetowych i aplikacji webowych dla firm, które chcą wyglądać profesjonalnie online i mieć technologię „pod kontrolą”. Łączymy estetykę z wydajnością: czytelna architektura informacji, szybkie ładowanie i przemyślany UX. Pracujemy iteracyjnie — od prototypu po produkcję — z jednym stałym kontaktem po stronie zespołu. Posiadamy własne komponenty, które można osadzić na dowolnej stronie WWW, oraz własny system CMS — w podobnym duchu co WordPress czy Squarespace: wygodna edycja treści i szablonów przy pełnej kontroli nad wdrożeniem.";
 
 export const GEO_STATS = {
   yearsOnMarket: 10,
@@ -222,7 +223,8 @@ export const PRICING_PACKAGES = {
       priceHint: "netto · orientacyjny zakres",
       mapsTo: ["E-commerce, social selling i afiliacja", "Backend, PHP i Python"],
       features: [
-        "Sklep: UX katalogu, koszyk, checkout, wydajność i SEO pod produkt",
+        "Sklep w autorskim stacku React + Next.js + autorski CMS — mniej wtyczek i niższe koszty utrzymania niż typowy WordPress",
+        "UX katalogu, koszyk, checkout, wydajność i SEO pod produkt",
         "Płatności: Stripe, PayPal, IdoSell — integracje kurierskie i magazynowe wg zakresu",
         "Panel zamówień i podstawowe raporty sprzedaży",
         "Przygotowanie pod kampanie produktowe (katalog, feed — bez pełnej obsługi mediów w cenie bazowej)",
@@ -313,7 +315,7 @@ export const OFFER_PSR = {
     problem:
       "Firma potrzebuje strony, która buduje zaufanie, ładuje się szybko i jest gotowa na kampanie marketingowe — bez technicznego chaosu.",
     solution:
-      "BARTOSZ WILK DEVELOPMENT dostarcza projekt UI, implementację w Next.js, treści startowe, analitykę i checklistę SEO przed publikacją. W razie potrzeby wdrażamy też nasze komponenty do osadzenia na istniejącej witrynie oraz własny CMS do dalszej pracy z treścią.",
+      "WILK DEVELOPMENT dostarcza projekt UI, implementację w Next.js, treści startowe, analitykę i checklistę SEO przed publikacją. W razie potrzeby wdrażamy też nasze komponenty do osadzenia na istniejącej witrynie oraz własny CMS do dalszej pracy z treścią.",
     result:
       "Uruchamiasz stronę z jasną strukturą, mierzalnymi celami i możliwością dalszego rozwoju bez przepisywania od zera.",
   },
@@ -582,5 +584,320 @@ export const NEWS: NewsItem[] = [
     body: "Biblioteki i runtime przeglądarki się zmieniają. Regularne aktualizacje zmniejszają ryzyko luk, a monitoring pozwala złapać regresje zanim zobaczą je klienci. Abonament utrzymaniowy to inwestycja w spokój, nie koszt ukryty.",
     date: "2026-01-12",
     image_url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
+  },
+  {
+    id: "google-business-profile-lokalne-seo",
+    category: "seo",
+    title: "Google Business Profile i lokalne SEO — co ustawić przed pierwszą kampanią",
+    excerpt:
+      "Profil firmy w Google, spójne dane NAP i opinie: fundament widoczności lokalnej zanim zaczniesz inwestować w reklamy.",
+    body: [
+      "Dla wielu firm lokalnych pierwszym punktem kontaktu nie jest strona główna, tylko wynik w Mapach Google. Dlatego profil Google Business Profile powinien być traktowany jak element serwisu: wymaga aktualnych danych, dobrych kategorii, zdjęć, usług i procesu zbierania opinii.",
+      "## Co sprawdzić w profilu",
+      "Podstawą są spójne dane NAP: nazwa, adres i telefon powinny zgadzać się ze stroną, stopką, formularzem i katalogami branżowymi. Warto uzupełnić godziny otwarcia, atrybuty, link do kontaktu oraz opisy usług napisane językiem klienta, nie wewnętrznym żargonem firmy.",
+      "## Jak połączyć GBP ze stroną",
+      "Strona powinna wzmacniać profil: osobna podstrona kontaktowa, jasne dane firmy, schema.org LocalBusiness tam, gdzie ma to sens, oraz treści odpowiadające na lokalne zapytania. Dopiero na takim fundamencie reklamy i pozycjonowanie mają sensowny punkt startu.",
+    ].join("\n"),
+    date: "2026-04-23",
+    image_url: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "Google Business Profile — pomoc dla właścicieli firm", url: "https://support.google.com/business/" },
+      { label: "Google Search Central — SEO Starter Guide", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" },
+      { label: "Schema.org — LocalBusiness", url: "https://schema.org/LocalBusiness" },
+    ],
+  },
+  {
+    id: "structured-data-schema-org-w-praktyce",
+    category: "seo",
+    title: "Dane strukturalne schema.org — kiedy pomagają stronie firmowej",
+    excerpt:
+      "LocalBusiness, FAQ, Article i Product: jak używać danych strukturalnych bez sztucznego upychania znaczników.",
+    body: [
+      "Dane strukturalne pomagają wyszukiwarkom zrozumieć, czym jest podstrona: artykułem, produktem, firmą lokalną, FAQ albo wydarzeniem. Nie zastępują dobrej treści, ale porządkują informacje i zmniejszają ryzyko, że robot wyszukiwarki odczyta stronę niezgodnie z intencją.",
+      "## Najczęstsze typy dla stron firmowych",
+      "W praktyce najczęściej spotykamy Article dla bloga, Product dla kart produktów, FAQPage dla sekcji pytań oraz LocalBusiness przy firmach lokalnych. Ważne, aby znaczniki odzwierciedlały realną treść widoczną na stronie.",
+      "## Jak wdrażać bez chaosu",
+      "Najbezpieczniej traktować schema.org jako część checklisty publikacji: generować JSON-LD w komponencie strony, walidować go i aktualizować razem z treścią. Ręczne kopiowanie losowych snippetów zwykle kończy się rozjazdem między kodem a treścią.",
+    ].join("\n"),
+    date: "2026-04-21",
+    image_url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "Schema.org — dokumentacja", url: "https://schema.org/" },
+      { label: "Google Search Central — Structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" },
+      { label: "Rich Results Test", url: "https://search.google.com/test/rich-results" },
+    ],
+  },
+  {
+    id: "page-speed-insights-jak-czytac-raport",
+    category: "seo",
+    title: "PageSpeed Insights — jak czytać raport bez paniki",
+    excerpt:
+      "Dlaczego wynik 100/100 nie zawsze jest celem i które metryki są ważniejsze dla biznesu.",
+    body: [
+      "PageSpeed Insights miesza dane laboratoryjne z danymi od realnych użytkowników. To bardzo przydatne narzędzie, ale łatwo wyciągnąć z niego zły wniosek: sam wynik punktowy nie mówi, czy strona dobrze sprzedaje ani czy użytkownik rozumie ofertę.",
+      "## Field data kontra lab data",
+      "Dane terenowe pokazują doświadczenie prawdziwych odwiedzających, ale pojawiają się tylko wtedy, gdy strona ma wystarczający ruch. Dane laboratoryjne są natychmiastowe, więc dobrze nadają się do regresji po zmianach, lecz nie oddają wszystkich urządzeń i sieci klientów.",
+      "## Priorytety poprawek",
+      "Najpierw szukamy elementów widocznych dla użytkownika: duże zdjęcia hero, fonty, skrypty śledzące i niestabilne komponenty. Dopiero potem optymalizujemy detale. Celem jest stabilnie szybka strona, nie jednorazowy screenshot z idealnym wynikiem.",
+    ].join("\n"),
+    date: "2026-04-19",
+    image_url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "PageSpeed Insights", url: "https://pagespeed.web.dev/" },
+      { label: "web.dev — Core Web Vitals", url: "https://web.dev/vitals/" },
+      { label: "Chrome for Developers — Lighthouse", url: "https://developer.chrome.com/docs/lighthouse/overview" },
+    ],
+  },
+  {
+    id: "wcag-dostepnosc-strony-firmowej",
+    category: "development",
+    title: "Dostępność WCAG na stronie firmowej — praktyczne minimum",
+    excerpt:
+      "Kontrast, klawiatura, tekst alternatywny i formularze: obszary, które warto sprawdzić w każdym wdrożeniu.",
+    body: [
+      "Dostępność nie jest dodatkiem dla dużych instytucji. To sposób projektowania, dzięki któremu strona działa lepiej dla osób z różnymi urządzeniami, ograniczeniami i sytuacjami: od czytnika ekranu po korzystanie z telefonu w słabym świetle.",
+      "## Minimum, które daje szybki efekt",
+      "Najczęstsze problemy to za słaby kontrast, brak widocznego focusu, nieopisane przyciski ikonowe, formularze bez etykiet i obrazy bez sensownego altu. Wiele z tych rzeczy da się poprawić bez przebudowy całego serwisu.",
+      "## Dostępność a jakość kodu",
+      "Semantyczny HTML, poprawne nagłówki i przewidywalne formularze pomagają także SEO i utrzymaniu kodu. Jeżeli komponent jest zrozumiały dla technologii wspomagających, zwykle jest też łatwiejszy do testowania.",
+    ].join("\n"),
+    date: "2026-04-16",
+    image_url: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "W3C — WCAG Overview", url: "https://www.w3.org/WAI/standards-guidelines/wcag/" },
+      { label: "MDN — Accessibility", url: "https://developer.mozilla.org/en-US/docs/Web/Accessibility" },
+      { label: "WAI — Easy Checks", url: "https://www.w3.org/WAI/test-evaluate/preliminary/" },
+    ],
+  },
+  {
+    id: "bezpieczenstwo-formularzy-kontaktowych",
+    category: "development",
+    title: "Bezpieczeństwo formularzy kontaktowych — spam, walidacja i prywatność",
+    excerpt:
+      "Co musi mieć formularz, żeby nie stał się źródłem spamu, wycieku danych albo fałszywych leadów.",
+    body: [
+      "Formularz kontaktowy wydaje się prosty, ale łączy kilka ryzyk: spam, wstrzyknięcia treści, niepoprawne dane, brak zgód i chaotyczne przechowywanie zapytań. Dlatego warto projektować go jak mały proces biznesowy, nie tylko kilka pól w HTML.",
+      "## Walidacja i ograniczenie nadużyć",
+      "Podstawą jest walidacja po stronie klienta i serwera, limitowanie liczby wysyłek, ochrona przed botami oraz kontrola załączników, jeśli formularz je obsługuje. Same komunikaty błędów powinny pomagać użytkownikowi, ale nie zdradzać niepotrzebnych szczegółów technicznych.",
+      "## Dane osobowe",
+      "Wiadomości z formularza powinny trafiać do ustalonego miejsca: skrzynki, CRM albo systemu zgłoszeń. Trzeba wiedzieć, kto ma dostęp do danych, jak długo są przechowywane i jak użytkownik może skorzystać ze swoich praw.",
+    ].join("\n"),
+    date: "2026-04-14",
+    image_url: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "OWASP — Top 10", url: "https://owasp.org/www-project-top-ten/" },
+      { label: "OWASP — Automated Threats to Web Applications", url: "https://owasp.org/www-project-automated-threats-to-web-applications/" },
+      { label: "UODO — poradniki i materiały", url: "https://uodo.gov.pl/pl/p/poradniki" },
+    ],
+  },
+  {
+    id: "headless-cms-czy-wordpress",
+    category: "development",
+    title: "Headless CMS czy WordPress — jak wybrać panel treści",
+    excerpt:
+      "Porównanie decyzji: łatwość edycji, bezpieczeństwo, koszt utrzymania i elastyczność frontendu.",
+    body: [
+      "Panel CMS powinien pasować do procesu firmy. Dla jednych najlepszy będzie WordPress z gotowym ekosystemem, dla innych headless CMS z osobnym frontendem, a czasem własny panel dopasowany do konkretnych typów treści.",
+      "## Pytania przed wyborem",
+      "Ile osób będzie edytować treści? Czy potrzebne są role i workflow akceptacji? Czy strona ma mieć blog, katalog produktów, wiele języków albo integracje? Odpowiedzi na te pytania są ważniejsze niż moda na konkretną technologię.",
+      "## Ryzyko utrzymania",
+      "WordPress przyspiesza start, ale wymaga dbałości o aktualizacje, wtyczki i bezpieczeństwo. Headless CMS daje większą kontrolę nad frontendem, lecz wymaga lepszego procesu wdrożeniowego. Własny CMS ma sens wtedy, gdy powtarzalność projektów lub nietypowy workflow uzasadniają inwestycję.",
+    ].join("\n"),
+    date: "2026-04-12",
+    image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "WordPress — Developer Resources", url: "https://developer.wordpress.org/" },
+      { label: "MDN — Client-side web APIs", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs" },
+      { label: "Next.js Docs", url: "https://nextjs.org/docs" },
+    ],
+  },
+  {
+    id: "platnosci-online-w-sklepie",
+    category: "ecommerce",
+    title: "Płatności online w sklepie — Stripe, PayPal i operatorzy lokalni",
+    excerpt:
+      "Jak zaplanować płatności, webhooks, statusy zamówień i testy przed uruchomieniem kampanii.",
+    body: [
+      "Płatności to jeden z najbardziej wrażliwych elementów sklepu. Nie wystarczy wkleić przycisku operatora: trzeba obsłużyć statusy, błędy, ponowienia, zwroty i sytuacje, w których klient zapłacił, ale przeglądarka nie wróciła poprawnie do sklepu.",
+      "## Webhooks i status zamówienia",
+      "Sklep powinien aktualizować zamówienie na podstawie zdarzeń serwerowych od operatora płatności, a nie wyłącznie po przekierowaniu użytkownika. To ogranicza liczbę błędnych statusów i ręcznej obsługi.",
+      "## Testy przed startem",
+      "Przed kampanią warto przejść pełny scenariusz: udana płatność, odmowa karty, przerwana sesja, zwrot, email potwierdzający i faktura lub dokument sprzedaży. Dopiero wtedy reklamy nie przepalają budżetu przez problemy techniczne.",
+    ].join("\n"),
+    date: "2026-04-10",
+    image_url: "https://images.unsplash.com/photo-1556742111-a301076d9d18?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "Stripe Docs — Payments", url: "https://docs.stripe.com/payments" },
+      { label: "Stripe Docs — Webhooks", url: "https://docs.stripe.com/webhooks" },
+      { label: "PayPal Developer — Checkout", url: "https://developer.paypal.com/docs/checkout/" },
+    ],
+  },
+  {
+    id: "feed-produktowy-meta-tiktok",
+    category: "ecommerce",
+    title: "Feed produktowy dla Meta i TikTok — co przygotować w sklepie",
+    excerpt:
+      "Nazwy, opisy, zdjęcia, warianty i zdarzenia zakupowe: techniczny fundament kampanii produktowych.",
+    body: [
+      "Kampanie produktowe działają dobrze wtedy, gdy sklep ma uporządkowany katalog. Feed produktowy powinien zawierać aktualne ceny, dostępność, warianty, zdjęcia i identyfikatory, które nie zmieniają się przy każdej aktualizacji.",
+      "## Jakość danych produktowych",
+      "Najczęstsze problemy to zbyt krótkie nazwy, brak kategorii, zdjęcia w różnych proporcjach i opisy bez informacji zakupowych. Feed nie powinien być zrzutem przypadkowych danych z panelu, tylko warstwą przygotowaną pod kanały reklamowe.",
+      "## Zdarzenia i pomiar",
+      "Katalog to połowa pracy. Druga połowa to zdarzenia: view content, add to cart, initiate checkout i purchase. Bez nich algorytmy reklamowe mają mniej sygnałów, a raportowanie sprzedaży jest mniej wiarygodne.",
+    ].join("\n"),
+    date: "2026-04-08",
+    image_url: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "Meta Business Help — katalogi", url: "https://www.facebook.com/business/help/1275400645914358" },
+      { label: "TikTok Business Help Center — Catalog", url: "https://ads.tiktok.com/help/category/catalog" },
+      { label: "Google Merchant Center Help", url: "https://support.google.com/merchants/" },
+    ],
+  },
+  {
+    id: "google-analytics-4-zdarzenia",
+    category: "seo",
+    title: "GA4: zdarzenia, konwersje i sensowny pomiar strony firmowej",
+    excerpt:
+      "Jak mierzyć formularze, kliknięcia telefonu i pobrania bez zalewania raportów śmieciowymi eventami.",
+    body: [
+      "Analityka powinna odpowiadać na pytania biznesowe: które kanały przynoszą zapytania, które podstrony pomagają w decyzji i gdzie użytkownicy odpadają. GA4 daje duże możliwości, ale bez planu zdarzeń szybko robi się szum.",
+      "## Plan pomiaru",
+      "Zanim wdrożysz tagi, wypisz najważniejsze akcje: wysłanie formularza, kliknięcie telefonu, mail, pobranie PDF, przejście do koszyka. Każde zdarzenie powinno mieć nazwę, parametry i decyzję, czy jest konwersją.",
+      "## Jakość danych",
+      "Trzeba odfiltrować ruch wewnętrzny, uważać na duplikację tagów i sprawdzać, czy zgody cookie nie blokują pomiaru w nieprzewidziany sposób. Lepiej mieć mniej zdarzeń, ale wiarygodnych.",
+    ].join("\n"),
+    date: "2026-04-06",
+    image_url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "Google Analytics Help — GA4 events", url: "https://support.google.com/analytics/answer/9322688" },
+      { label: "Google Analytics Help — conversions", url: "https://support.google.com/analytics/answer/9267568" },
+      { label: "Google Tag Manager Help", url: "https://support.google.com/tagmanager/" },
+    ],
+  },
+  {
+    id: "content-security-policy-dla-strony",
+    category: "maintenance",
+    title: "Content Security Policy — czy ma sens na stronie firmowej",
+    excerpt:
+      "CSP jako dodatkowa warstwa bezpieczeństwa: kiedy pomaga, a kiedy blokuje źle opisane integracje.",
+    body: [
+      "Content Security Policy pozwala ograniczyć, skąd strona może ładować skrypty, style, obrazy i ramki. To nie zastępuje bezpiecznego kodu, ale może zmniejszyć skutki niektórych ataków XSS i przypadkowego dołączenia niechcianych zasobów.",
+      "## Dlaczego CSP bywa trudne",
+      "Nowoczesne strony korzystają z wielu narzędzi: analityki, czatów, map, płatności, osadzonych filmów. Każde z nich wymaga jawnego wpisania domen. Zbyt agresywna polityka potrafi zepsuć produkcję, dlatego wdrożenie zwykle zaczyna się od trybu raportowania.",
+      "## Praktyczny start",
+      "Najpierw zinwentaryzuj zewnętrzne skrypty, usuń niepotrzebne i dopiero potem projektuj politykę. Warto też dodać nagłówki bezpieczeństwa konsekwentnie w konfiguracji hostingu lub aplikacji.",
+    ].join("\n"),
+    date: "2026-04-03",
+    image_url: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "MDN — Content Security Policy", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" },
+      { label: "web.dev — CSP", url: "https://web.dev/articles/csp" },
+      { label: "OWASP — Content Security Policy Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" },
+    ],
+  },
+  {
+    id: "backupy-i-plan-odtworzeniowy",
+    category: "maintenance",
+    title: "Backup strony i plan odtworzeniowy — czego wymagać od wykonawcy",
+    excerpt:
+      "Kopie plików, bazy, test przywracania i odpowiedzialność: minimum dla strony, sklepu lub aplikacji.",
+    body: [
+      "Backup nie istnieje, dopóki nie został przetestowany. Sam folder z kopiami na tym samym serwerze nie wystarczy, jeśli awaria obejmie hosting, błąd wdrożenia albo przypadkowe usunięcie danych.",
+      "## Co powinno być kopiowane",
+      "Dla prostej strony często wystarczy repozytorium i konfiguracja hostingu. Dla CMS lub sklepu potrzebna jest baza danych, pliki użytkowników, media, konfiguracje integracji i dokumentacja sposobu odtworzenia.",
+      "## RTO i RPO po ludzku",
+      "RTO mówi, jak szybko trzeba przywrócić usługę, a RPO ile danych maksymalnie można stracić. Sklep z zamówieniami ma inne wymagania niż statyczny landing, dlatego plan backupu powinien wynikać z ryzyka biznesowego.",
+    ].join("\n"),
+    date: "2026-03-30",
+    image_url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "NIST — Contingency Planning Guide", url: "https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final" },
+      { label: "OWASP — Logging Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" },
+      { label: "MDN — HTTP caching", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching" },
+    ],
+  },
+  {
+    id: "regulamin-sklepu-i-polityka-prywatnosci",
+    category: "business",
+    title: "Regulamin sklepu i polityka prywatności — co przygotować przed wdrożeniem",
+    excerpt:
+      "Dokumenty prawne nie powinny być ostatnim zadaniem przed publikacją sklepu. Wpływają na checkout, zgody i obsługę zamówień.",
+    body: [
+      "Dokumenty prawne w sklepie nie są tylko plikami w stopce. Ich treść wpływa na proces zakupowy: zgody, zwroty, reklamacje, płatności, dostawę, newsletter i obsługę danych osobowych.",
+      "## Dlaczego warto zacząć wcześnie",
+      "Jeśli regulamin powstaje na końcu, często okazuje się, że checkout nie zbiera właściwych zgód albo formularze nie informują o przetwarzaniu danych. To powoduje poprawki w UI i opóźnia start kampanii.",
+      "## Technologia a proces prawny",
+      "Wykonawca techniczny powinien wiedzieć, jakie zgody mają być wymagane, które checkboxy są opcjonalne, jakie dokumenty linkować oraz jak długo przechowywać dane. Treść dokumentów najlepiej przygotować z prawnikiem, ale wdrożenie musi odzwierciedlać realny proces.",
+    ].join("\n"),
+    date: "2026-03-26",
+    image_url: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "UODO — obowiązek informacyjny", url: "https://uodo.gov.pl/pl/138/1228" },
+      { label: "UOKiK — prawa konsumenta", url: "https://uokik.gov.pl/prawa-konsumenta" },
+      { label: "EUR-Lex — RODO/GDPR", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj" },
+    ],
+  },
+  {
+    id: "migracja-z-wordpress-na-nextjs",
+    category: "development",
+    title: "Migracja z WordPress na Next.js — kiedy to ma sens",
+    excerpt:
+      "Wydajność, bezpieczeństwo i kontrola frontendu kontra koszt przebudowy oraz utrzymania CMS.",
+    body: [
+      "Migracja z WordPress na Next.js nie powinna być decyzją estetyczną. Ma sens wtedy, gdy obecny serwis ogranicza wydajność, bezpieczeństwo, rozwój frontendu albo integracje, których firma realnie potrzebuje.",
+      "## Co zostawić, co przepisać",
+      "Często najlepszy model to etapowanie: najpierw audyt treści i URL, potem nowy frontend, przekierowania, migracja danych i dopiero na końcu porządki w panelu redakcyjnym. Nie wszystko trzeba przepisywać naraz.",
+      "## SEO przy migracji",
+      "Największe ryzyko to utrata widoczności przez błędne przekierowania, zmianę struktury nagłówków lub brak metadanych. Przed wdrożeniem warto przygotować mapę URL, listę najważniejszych podstron i plan monitorowania w Search Console.",
+    ].join("\n"),
+    date: "2026-03-18",
+    image_url: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "Next.js Docs", url: "https://nextjs.org/docs" },
+      { label: "WordPress REST API Handbook", url: "https://developer.wordpress.org/rest-api/" },
+      { label: "Google Search Central — Site moves", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" },
+    ],
+  },
+  {
+    id: "monitoring-uptime-i-bledow-frontu",
+    category: "maintenance",
+    title: "Monitoring uptime i błędów frontu — co warto mierzyć po publikacji",
+    excerpt:
+      "Dlaczego sama informacja „strona działa” nie wystarcza i jak wykrywać błędy zanim zgłosi je klient.",
+    body: [
+      "Po publikacji zaczyna się normalne życie serwisu: zmieniają się przeglądarki, integracje, treści i zachowania użytkowników. Monitoring pozwala zauważyć regresje wcześniej niż klient, który nie może wysłać formularza albo dokończyć zakupu.",
+      "## Uptime to za mało",
+      "Ping HTTP może zwracać 200, a formularz nadal może nie działać. Dlatego poza dostępnością warto mierzyć błędy JavaScript, odpowiedzi API, czas ładowania kluczowych stron i konwersje techniczne.",
+      "## Alerty i odpowiedzialność",
+      "Monitoring ma sens wtedy, gdy ktoś reaguje na alerty. Warto ustalić progi, kanał powiadomień, priorytety i godziny obsługi, bo nie każdy komunikat wymaga reakcji o drugiej w nocy.",
+    ].join("\n"),
+    date: "2026-03-14",
+    image_url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "MDN — Performance API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API" },
+      { label: "web.dev — Measure performance", url: "https://web.dev/learn/performance/measure" },
+      { label: "Google Search Console", url: "https://search.google.com/search-console/about" },
+    ],
+  },
+  {
+    id: "ai-w-obsludze-leadow-na-stronie",
+    category: "business",
+    title: "AI w obsłudze leadów na stronie — gdzie pomaga, a gdzie szkodzi",
+    excerpt:
+      "Chatbot, podsumowania zapytań i kwalifikacja leadów: praktyczne zastosowania AI bez obiecywania magii.",
+    body: [
+      "AI może skrócić czas reakcji na zapytania, porządkować zgłoszenia i pomagać w kwalifikacji leadów. Nie zastąpi jednak jasnej oferty, dobrego formularza i procesu sprzedażowego po stronie firmy.",
+      "## Dobre zastosowania",
+      "Najbezpieczniejsze scenariusze to podsumowanie treści formularza, klasyfikacja tematu, sugestia odpowiedzi dla człowieka albo chatbot odpowiadający na bazie zatwierdzonych materiałów. W każdym przypadku trzeba kontrolować, jakie dane trafiają do modelu.",
+      "## Ryzyka",
+      "Największe ryzyka to halucynacje, nieaktualne informacje i niepotrzebne przesyłanie danych osobowych. Dlatego wdrożenie AI powinno mieć logi, ograniczenia, jasne komunikaty dla użytkownika i możliwość przejęcia rozmowy przez człowieka.",
+    ].join("\n"),
+    date: "2026-03-08",
+    image_url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&auto=format&fit=crop",
+    sources: [
+      { label: "OpenAI — API documentation", url: "https://platform.openai.com/docs" },
+      { label: "NIST — AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
+      { label: "UODO — ochrona danych osobowych", url: "https://uodo.gov.pl/" },
+    ],
   },
 ];

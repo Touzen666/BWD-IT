@@ -73,7 +73,7 @@ const pl: SiteMessages = {
   nav: {
     home: "Strona główna",
     services: "Usługi",
-    pricingAnchor: "Ceny i pakiety",
+    pricingAnchor: "Pakiety",
     pricing: "Cennik",
     shopPricing: "Cennik sklepu",
     blog: "Blog",
@@ -95,7 +95,7 @@ const pl: SiteMessages = {
     colBlogTitle: "Na blogu",
     colCompanyTitle: "Firma",
     directContactTitle: "Skontaktuj się z nami bezpośrednio",
-    copyrightTemplate: "© {year} BARTOSZ WILK DEVELOPMENT. Wszelkie prawa zastrzeżone.",
+    copyrightTemplate: "© {year} WILK DEVELOPMENT. Wszelkie prawa zastrzeżone.",
   },
   blogPage: {
     metaDescription:
@@ -195,7 +195,7 @@ const uk: SiteMessages = {
     colBlogTitle: "У блозі",
     colCompanyTitle: "Компанія",
     directContactTitle: "Звʼяжіться з нами напряму",
-    copyrightTemplate: "© {year} BARTOSZ WILK DEVELOPMENT. Усі права захищено.",
+    copyrightTemplate: "© {year} WILK DEVELOPMENT. Усі права захищено.",
   },
   blogPage: {
     metaDescription:
@@ -294,7 +294,7 @@ const en: SiteMessages = {
     colBlogTitle: "On the blog",
     colCompanyTitle: "Company",
     directContactTitle: "Contact us directly",
-    copyrightTemplate: "© {year} BARTOSZ WILK DEVELOPMENT. All rights reserved.",
+    copyrightTemplate: "© {year} WILK DEVELOPMENT. All rights reserved.",
   },
   blogPage: {
     metaDescription:
@@ -393,7 +393,7 @@ const de: SiteMessages = {
     colBlogTitle: "Im Blog",
     colCompanyTitle: "Unternehmen",
     directContactTitle: "Direkt kontaktieren",
-    copyrightTemplate: "© {year} BARTOSZ WILK DEVELOPMENT. Alle Rechte vorbehalten.",
+    copyrightTemplate: "© {year} WILK DEVELOPMENT. Alle Rechte vorbehalten.",
   },
   blogPage: {
     metaDescription:

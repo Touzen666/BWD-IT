@@ -33,10 +33,10 @@ export const RZESZOW_CENNIK_ROWS: {
   { label: "Pop-up (zgody / CTA)", mini: "nie", medium: "tak", premium: "tak" },
   { label: "Optymalizacja SEO on-site", mini: "podstawowa", medium: "rozbudowana", premium: "rozbudowana" },
   {
-    label: "Liczba rund poprawek",
-    mini: "bez limitu w 2 rundach",
-    medium: "bez limitu w 3 rundach",
-    premium: "bez limitu w 3 rundach",
+    label: "Liczba sprintów (2-3 tygodniowych)",
+    mini: "bez limitu w 2 sprintach",
+    medium: "bez limitu w 3 sprintach",
+    premium: "bez limitu w 3 sprintach",
   },
 ];
 

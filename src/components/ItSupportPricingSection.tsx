@@ -75,6 +75,37 @@ export function ItSupportPricingSection() {
             {p.title}
           </h2>
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-[var(--slate)] sm:text-base">{p.intro}</p>
+          <div className="mt-7 rounded-2xl border border-[var(--border)] bg-[var(--white)] p-5 text-left shadow-[var(--shadow-sm)] sm:p-6">
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
+              <div>
+                <h3
+                  className="text-lg font-extrabold text-[var(--navy)]"
+                  style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
+                >
+                  {p.explanationTitle}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--charcoal-soft)] sm:text-[0.9375rem]">
+                  {p.explanation}
+                </p>
+              </div>
+              <div className="rounded-xl bg-[var(--offwhite-warm)] p-4">
+                <h4
+                  className="text-sm font-extrabold uppercase tracking-[0.12em] text-[var(--navy)]"
+                  style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
+                >
+                  {p.paidForTitle}
+                </h4>
+                <ul className="mt-3 grid gap-2">
+                  {p.paidFor.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm leading-snug text-[var(--charcoal-soft)]">
+                      <Check className="mt-0.5 shrink-0 text-emerald-600" size={17} strokeWidth={2.5} aria-hidden />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
 
           <div
             className="mx-auto mt-8 inline-flex rounded-full border border-[var(--border)] bg-[var(--white)] p-1 shadow-sm"

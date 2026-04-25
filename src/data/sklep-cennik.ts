@@ -6,21 +6,21 @@ export const SKLEP_CENNIK_TIERS = [
     id: "standard",
     name: "Standard",
     subtitle: "Najlepszy na start",
-    priceNet: 3500,
+    priceNet: 4200,
     recommended: false,
   },
   {
     id: "biznes",
     name: "Biznes",
     subtitle: "Dla małych firm",
-    priceNet: 4500,
+    priceNet: 5400,
     recommended: true,
   },
   {
     id: "premium",
     name: "Premium",
     subtitle: "Indywidualne rozwiązania",
-    priceNet: 6500,
+    priceNet: 7800,
     recommended: false,
   },
 ] as const;
@@ -36,9 +36,9 @@ export const SKLEP_CENNIK_ROWS: {
   { label: "Liczba podstron (szacunkowo)", standard: "do 5", biznes: "do 10", premium: "indywidualnie" },
   {
     label: "System sklepu i CMS",
-    standard: "WordPress + WooCommerce lub równoważny panel (do uzgodnienia w briefie)",
-    biznes: "jak Standard + rozszerzony katalog",
-    premium: "jak Biznes + integracje pod zamówienie",
+    standard: "autorski system React + Next.js + autorski CMS (niższe koszty utrzymania niż WordPress) lub WooCommerce wg briefu",
+    biznes: "jak Standard + rozszerzony katalog i wygodniejsza edycja treści w CMS",
+    premium: "jak Biznes + integracje pod zamówienie i dedykowane moduły panelu",
   },
   {
     label: "Indywidualny projekt graficzny",
@@ -51,7 +51,7 @@ export const SKLEP_CENNIK_ROWS: {
   { label: "Filtry w katalogu", standard: "podstawowe", biznes: "zaawansowane", premium: "zaawansowane + faceted (wg potrzeb)" },
   { label: "Chat / widget kontaktu", standard: "nie", biznes: "opcjonalnie", premium: "tak" },
   { label: "Optymalizacja SEO pod produkt", standard: "podstawowa", biznes: "rozbudowana", premium: "rozbudowana + plan treści" },
-  { label: "Liczba rund poprawek", standard: "2 rundy", biznes: "3 rundy", premium: "3 rundy" },
+  { label: "Liczba sprintów (2-3 tygodniowych)", standard: "2 sprinty", biznes: "3 sprinty", premium: "3 sprinty" },
   { label: "Płatności online", standard: "tak (1 operator)", biznes: "tak (+ dodatkowe wg integracji)", premium: "tak (+ wiele bramek / subskrypcje wg zakresu)" },
 ];
 

@@ -3,7 +3,7 @@ export const SKLEP_KROKI = {
   eyebrow: "Jak działa nasza usługa tworzenia sklepów internetowych?",
   title: "Sklep internetowy krok po kroku",
   intro:
-    "Typowy sklep internetowy realizujemy w rzędzie kilkunastu dni roboczych po zamknięciu briefu i akceptacji makiety — z jednym opiekunem projektu po naszej stronie, podglądem na stagingu i krótkimi rundami konsultacji. Poniżej uproszczony przebieg: od pierwszego kontaktu po uruchomienie sprzedaży online.",
+    "Typowy sklep internetowy realizujemy w autorskim stacku React + Next.js z własnym CMS, dzięki czemu ograniczamy liczbę wtyczek i koszty utrzymania względem WordPressa. Pracujemy po zamknięciu briefu i akceptacji makiety — z jednym opiekunem projektu, podglądem na stagingu i krótkimi sprintami konsultacji.",
   steps: [
     { id: "01", label: "Poznajmy się!", subline: "Kontakt i potrzeby" },
     { id: "02", label: "Wybierz pakiet", subline: "Dopasowanie ceny i zakresu" },
