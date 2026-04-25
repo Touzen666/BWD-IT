@@ -151,72 +151,93 @@ export default function HomePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section id="geo-about" className="geo-speakable" aria-labelledby="about-heading">
-        <div
-          className="stats-split wp-section mx-auto max-w-content md:grid-cols-[2fr_3fr]"
-          style={{ boxShadow: "var(--shadow-xl)" }}
-        >
-          <div className="stats-split-left about-gold-panel">
-            <span className="section-label-dash" style={{ color: "var(--navy)" }}>
-              O zespole
-            </span>
-            <h2
-              id="about-heading"
-              style={{
-                color: "var(--navy)",
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-                lineHeight: 1.2,
-              }}
-            >
-              {GEO_STATS.yearsOnMarket}+ lat
-              <br />
-              przy produktach webowych
-            </h2>
-            <p style={{ fontSize: "0.9375rem", lineHeight: 1.75 }}>{ABOUT_INTRO}</p>
-            <div>
-              <Link
-                href={withLocale(locale, "/o-nas")}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  background: "var(--navy)",
-                  color: "var(--white)",
-                  fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
-                  fontWeight: 700,
-                  fontSize: "0.875rem",
-                  padding: "0.75rem 1.5rem",
-                  letterSpacing: "0.02em",
-                  transition: "opacity var(--transition)",
-                }}
-                className="hover:opacity-80"
-              >
-                Poznaj nas <ArrowRight size={14} aria-hidden />
-              </Link>
-            </div>
-          </div>
+      <section id="geo-about" className="geo-speakable section-light" aria-labelledby="about-heading" style={{ paddingBlock: "clamp(3rem, 6vw, 5rem)" }}>
+        <div className="wp-section mx-auto max-w-content">
+          <div
+            className="relative overflow-hidden rounded-[var(--radius-2xl)] border border-white/10 bg-[var(--navy)] p-6 text-white shadow-[var(--shadow-xl)] sm:p-8 lg:p-10"
+            style={{
+              background:
+                "radial-gradient(circle at 14% 14%, rgba(240,165,0,0.24), transparent 28%), linear-gradient(135deg, #07111d 0%, var(--navy) 58%, #13283a 100%)",
+            }}
+          >
+            <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 rounded-full bg-[var(--gold)]/15 blur-3xl" aria-hidden />
 
-          <div className="stats-split-right">
-            {[
-              { icon: TrendingUp, value: `${GEO_STATS.completedProjects}`, label: "Wdrożeń i iteracji" },
-              { icon: Calendar, value: `${GEO_STATS.yearsOnMarket}+`, label: "Lat przy webie" },
-              { icon: Users, value: "1 kontakt", label: "Jeden PM / tech lead" },
-              {
-                icon: Timer,
-                value: `${GEO_STATS.basicProjectWeeksRange} tyg.`,
-                label: `Średni czas realizacji projektu podstawowego + ok. ${GEO_STATS.technicalDiscussionsWeeks} tyg. na rozmowy techniczne`,
-              },
-            ].map(({ icon: Icon, value, label }) => (
-              <div key={label} className="stat-tile">
-                <span className="stat-icon">
-                  <Icon size={18} aria-hidden />
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start">
+              <div className="relative z-10">
+                <span className="section-label-dash" style={{ color: "var(--gold)" }}>
+                  O zespole
                 </span>
-                <div style={{ minWidth: 0 }}>
-                  <span className="stat-value">{value}</span>
-                  <span className="stat-desc">{label}</span>
+                <h2
+                  id="about-heading"
+                  className="mt-4 max-w-2xl text-[clamp(2rem,4.8vw,3.4rem)] font-extrabold leading-[1.03] text-white"
+                  style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}
+                >
+                  Technologia, która nie kończy się na ładnym ekranie.
+                </h2>
+                <p className="mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-white/72 sm:text-base">
+                  WILK DEVELOPMENT projektuje i wdraża strony, sklepy oraz aplikacje webowe z myślą o dalszym rozwoju:
+                  szybkim ładowaniu, sensownym CMS, integracjach i jednym kontakcie technicznym po stronie projektu.
+                </p>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link
+                    href={withLocale(locale, "/o-nas")}
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-5 py-3 text-sm font-extrabold text-[var(--navy)] shadow-[var(--shadow-gold)] transition hover:bg-[var(--gold-hover)]"
+                  >
+                    Poznaj nas <ArrowRight size={16} aria-hidden />
+                  </Link>
+                  <Link
+                    href={withLocale(locale, "/case-studies")}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-extrabold text-white transition hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                  >
+                    Zobacz realizacje
+                  </Link>
                 </div>
               </div>
-            ))}
+
+              <div className="relative z-10 grid gap-3 sm:grid-cols-2">
+                {[
+                  { icon: TrendingUp, value: `${GEO_STATS.completedProjects}`, label: "wdrożeń i iteracji" },
+                  { icon: Calendar, value: `${GEO_STATS.yearsOnMarket}+`, label: "lat przy webie" },
+                  { icon: Users, value: "1", label: "stały kontakt projektowy" },
+                  {
+                    icon: Timer,
+                    value: `${GEO_STATS.basicProjectWeeksRange} tyg.`,
+                    label: `średni start projektu + ${GEO_STATS.technicalDiscussionsWeeks} tyg. rozmów technicznych`,
+                  },
+                ].map(({ icon: Icon, value, label }) => (
+                  <div key={label} className="rounded-2xl border border-white/12 bg-white/[0.08] p-5 backdrop-blur transition hover:border-[var(--gold)] hover:bg-white/[0.11]">
+                    <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--gold)] text-[var(--navy)]">
+                      <Icon size={19} aria-hidden />
+                    </span>
+                    <strong className="block text-3xl font-extrabold leading-none text-white" style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}>
+                      {value}
+                    </strong>
+                    <span className="mt-2 block text-sm leading-snug text-white/68">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative z-10 mt-8 grid gap-3 border-t border-white/10 pt-6 md:grid-cols-3">
+              {[
+                { icon: Layers, title: "Autorski CMS", body: "Treści i sekcje bez nadmiaru wtyczek, z kontrolą nad kodem i wdrożeniem." },
+                { icon: ShieldCheck, title: "Stabilne utrzymanie", body: "Stack, monitoring i aktualizacje dobrane pod realne ryzyko biznesowe." },
+                { icon: CheckCircle2, title: "Proces bez chaosu", body: "Brief, staging, sprinty i decyzje techniczne wyjaśnione prostym językiem." },
+              ].map(({ icon: Icon, title, body }) => (
+                <div key={title} className="rounded-2xl bg-white/[0.06] p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--gold)]/40 text-[var(--gold)]">
+                      <Icon size={18} aria-hidden />
+                    </span>
+                    <h3 className="text-base font-extrabold text-white" style={{ fontFamily: "var(--font-heading, 'Montserrat', sans-serif)" }}>
+                      {title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">{body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
