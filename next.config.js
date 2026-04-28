@@ -25,12 +25,26 @@ const config = {
       },
     ];
 
+    const serviceWorkerCleanupHeaders = [
+      { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, proxy-revalidate" },
+      { key: "Service-Worker-Allowed", value: "/" },
+      ...securityHeaders,
+    ];
+
     // W dev bez immutable na /_next/static — po HMR inaczej 404 na chunkach i MODULE_NOT_FOUND.
     if (process.env.NODE_ENV !== "production") {
-      return [{ source: "/(.*)", headers: securityHeaders }];
+      return [
+        { source: "/sw.js", headers: serviceWorkerCleanupHeaders },
+        { source: "/_next/static/(.*)", headers: [{ key: "Cache-Control", value: "no-store" }] },
+        { source: "/(.*)", headers: securityHeaders },
+      ];
     }
 
     return [
+      {
+        source: "/sw.js",
+        headers: serviceWorkerCleanupHeaders,
+      },
       {
         source: "/_next/static/(.*)",
         headers: [

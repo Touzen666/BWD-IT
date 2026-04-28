@@ -76,6 +76,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pl" className={`${montserrat.variable} ${openSans.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans antialiased" suppressHydrationWarning>
+        <Script id="dev-service-worker-cleanup" strategy="beforeInteractive">
+          {`
+(function () {
+  if (typeof window === 'undefined') return;
+  if (!('serviceWorker' in navigator)) return;
+
+  var cleanupKey = 'bwd-sw-cleanup-v2';
+  var shouldReload = !sessionStorage.getItem(cleanupKey);
+
+  navigator.serviceWorker.getRegistrations().then(function (registrations) {
+    if (!registrations.length) return;
+    return Promise.all(registrations.map(function (registration) {
+      return registration.unregister();
+    })).then(function () {
+      if ('caches' in window) {
+        return caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+        });
+      }
+    }).then(function () {
+      if (shouldReload) {
+        sessionStorage.setItem(cleanupKey, '1');
+        window.location.reload();
+      }
+    });
+  }).catch(function () {});
+})();
+          `}
+        </Script>
         <Script id="consent-mode-default" strategy="beforeInteractive">
           {`
 window.dataLayer = window.dataLayer || [];

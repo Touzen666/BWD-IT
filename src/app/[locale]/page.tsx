@@ -29,7 +29,6 @@ import {
 } from "lucide-react";
 import { SITE_NAME } from "~/lib/seo";
 import {
-  ABOUT_INTRO,
   CONTACT_SNIPPET,
   HERO_IMAGES,
   GEO_STATS,
@@ -46,6 +45,10 @@ import { GeoSpeakableSchema } from "~/components/GeoSpeakableSchema";
 import { PortfolioGallery } from "~/components/PortfolioGallery";
 import { ProblemyKlientowSection } from "~/components/ProblemyKlientowSection";
 import { SektoryKlientowSection } from "~/components/SektoryKlientowSection";
+import { CennikSubnav } from "~/components/CennikSubnav";
+import { RzeszowCennikClient } from "~/components/RzeszowCennikClient";
+import { ItSupportPricingSection } from "~/components/ItSupportPricingSection";
+import { getUiMessages } from "~/messages/ui";
 
 type PageProps = { params: { locale: string } };
 
@@ -71,6 +74,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default function HomePage({ params }: PageProps) {
   const locale = params.locale as AppLocale;
+  const ui = getUiMessages(locale);
   const offer = OFFER;
 
   return (
@@ -243,16 +247,86 @@ export default function HomePage({ params }: PageProps) {
       </section>
 
       <section
+        id="cennik-stron-www"
         className="section-light"
-        aria-labelledby="tech-stack-heading"
+        aria-labelledby="home-pricing-heading"
         style={{ paddingBlock: "var(--section-py)" }}
       >
         <div className="wp-section mx-auto max-w-content">
-          <TechIntegrationsGrid headingId="tech-stack-heading" />
+          <CennikSubnav active="www" locale={locale} />
+
+          <header className="mx-auto max-w-3xl text-center" style={{ marginTop: "1.5rem" }}>
+            <span className="section-label-dash" style={{ justifyContent: "center" }}>
+              Witryna informacyjna
+            </span>
+            <h2
+              id="home-pricing-heading"
+              style={{
+                marginTop: "0.5rem",
+                fontFamily: "var(--font-heading, 'Montserrat', sans-serif)",
+                fontSize: "clamp(1.65rem, 4vw, 2.35rem)",
+                fontWeight: 800,
+                color: "var(--charcoal)",
+                lineHeight: 1.2,
+              }}
+            >
+              Strony internetowe Rzeszów — <span style={{ color: "var(--gold)" }}>cennik</span>
+            </h2>
+            <p style={{ marginTop: "1rem", color: "var(--slate)", lineHeight: 1.75 }}>
+              Jaki jest koszt stworzenia strony internetowej w Rzeszowie? Poniżej przykładowe pakiety dla typowej witryny
+              firmowej — ceny orientacyjne; ostateczna wycena po krótkim briefie. Obsługujemy firmy z Rzeszowa, całego
+              Podkarpacia i zdalnie w całej Polsce.
+            </p>
+          </header>
+
+          <div style={{ marginTop: "2.75rem" }}>
+            <RzeszowCennikClient />
+          </div>
+
+          <ItSupportPricingSection />
+
+          <p
+            style={{
+              marginTop: "2.5rem",
+              textAlign: "center",
+              fontSize: "0.875rem",
+              color: "var(--slate)",
+              lineHeight: 1.65,
+            }}
+          >
+            Sklep internetowy — osobna{" "}
+            <Link href={withLocale(locale, "/cennik/sklep")} className="font-semibold text-[var(--gold)] hover:underline">
+              tabela pakietów sklepu
+            </Link>
+            .{" "}
+            <a href="#support-it-dla-firm" className="font-semibold text-[var(--gold)] hover:underline">
+              Support IT dla firm
+            </a>{" "}
+            — pakiety abonamentowe powyżej. Aplikacje SaaS i integracje — zobacz{" "}
+            <Link href={withLocale(locale, "/#ceny-i-pakiety")} className="font-semibold text-[var(--gold)] hover:underline">
+              {ui.nav.pricingAnchor}
+            </Link>{" "}
+            na stronie głównej lub{" "}
+            <Link
+              href={withLocale(locale, "/kontakt")}
+              className="inline-flex items-center gap-1 font-semibold text-[var(--gold)] hover:underline"
+            >
+              napisz do nas <ArrowRight size={14} aria-hidden />
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
-      <PricingPackagesSection locale={locale} sectionId="ceny-i-pakiety" />
+      <section
+        className="portfolio-showcase-section"
+        aria-labelledby="projects-heading"
+        style={{ paddingBlock: "var(--section-py)" }}
+      >
+        <div className="wp-section mx-auto max-w-content">
+          <PortfolioGallery projects={PROJECTS} />
+        </div>
+      </section>
 
       <section
         className="section-white"
@@ -634,6 +708,18 @@ export default function HomePage({ params }: PageProps) {
         </div>
       </section>
 
+      <section
+        className="section-light"
+        aria-labelledby="tech-stack-heading"
+        style={{ paddingBlock: "var(--section-py)" }}
+      >
+        <div className="wp-section mx-auto max-w-content">
+          <TechIntegrationsGrid headingId="tech-stack-heading" />
+        </div>
+      </section>
+
+      <PricingPackagesSection locale={locale} sectionId="ceny-i-pakiety" />
+
       <section className="section-white" aria-labelledby="faq-heading" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="wp-section mx-auto" style={{ maxWidth: "54rem" }}>
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
@@ -665,16 +751,6 @@ export default function HomePage({ params }: PageProps) {
             </p>
           </div>
           <GeoFaq items={FAQ_ITEMS} />
-        </div>
-      </section>
-
-      <section
-        className="portfolio-showcase-section"
-        aria-labelledby="projects-heading"
-        style={{ paddingBlock: "var(--section-py)" }}
-      >
-        <div className="wp-section mx-auto max-w-content">
-          <PortfolioGallery projects={PROJECTS} />
         </div>
       </section>
 
