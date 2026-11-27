@@ -3,7 +3,7 @@
  * Musi być poprawny URL z protokołem — inaczej `new URL()` w metadata psuje render strony.
  */
 function resolvePublicSiteUrl(): string {
-  const fallback = "https://bwd-it.pl";
+  const fallback = "https://bartosz-wilk-development.vercel.app";
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (!raw) return fallback;
   try {

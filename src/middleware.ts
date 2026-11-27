@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_LOCALE, LOCALES, type AppLocale } from "./src/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, type AppLocale } from "./i18n/config";
 
 const LOCALE_SET = new Set<string>(LOCALES);
 
@@ -40,5 +40,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: ["/", "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };
